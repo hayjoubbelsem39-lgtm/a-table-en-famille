@@ -28,15 +28,16 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--red);color:#fff;padding-top:calc(28px + env(safe-area-inset-top,0px));overflow:hidden}
-header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+header{background:var(--red);color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));overflow:hidden}
+
 header h1{font-size:clamp(34px,6vw,52px);font-weight:700;margin-bottom:20px}
 header p{margin:10px 0 22px;max-width:38em;font-size:17px;opacity:.95}
 header svg{width:clamp(100px,18vw,190px);height:auto;display:block;margin-bottom:-6px}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav button{border:0;background:#fff3;color:#fff;padding:10px 16px;min-height:44px;border-radius:14px 14px 0 0;font-weight:800;font-size:16px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;white-space:nowrap;border:0;background:#fff3;color:#fff;padding:10px 8px;min-height:44px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
+@media(max-width:420px){nav{gap:3px}nav button{padding:10px 5px;font-size:14px}nav b{margin-left:2px;padding:0 5px}}
 nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-nav b{background:var(--sun);color:#2b1a12;border-radius:20px;padding:0 7px;font-size:13px;margin-left:4px}
+nav b:empty{display:none}nav b{background:var(--sun);color:#2b1a12;border-radius:20px;padding:0 7px;font-size:13px;margin-left:4px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:20px 4px}
 .tools input[type=search]{flex:1 1 220px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--card);font-size:16px}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:30px;padding:6px 14px;min-height:44px;font-weight:700}
@@ -127,26 +128,14 @@ footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var
 <header>
   <div class="wrap">
     <div>
-      <h1>À table, en famille</h1>
       <nav id="nav">
         <button data-tab="repas" aria-pressed="true">Repas</button>
         <button data-tab="gouter" aria-pressed="false">Goûters</button>
-        <button data-tab="semaine" aria-pressed="false">Ma semaine</button>
+        <button data-tab="semaine" aria-pressed="false">Semaine</button>
         <button data-tab="fav" aria-pressed="false">Favoris <b id="nf">0</b></button>
         <button data-tab="courses" aria-pressed="false">Courses <b id="nc">0</b></button>
       </nav>
     </div>
-    <svg viewBox="0 0 200 170" aria-hidden="true">
-      <ellipse cx="100" cy="162" rx="84" ry="7" fill="#0003"/>
-      <ellipse cx="100" cy="140" rx="86" ry="16" fill="#b8341f"/>
-      <path d="M14 136c0 10 38 18 86 18s86-8 86-18v8c0 10-38 18-86 18s-86-8-86-18z" fill="#8e2615"/>
-      <path d="M38 134C50 90 80 40 100 26c20 14 50 64 62 108-18 8-106 8-124 0z" fill="#f0d2b0"/>
-      <path d="M100 26c20 14 50 64 62 108-10 4-30 6-46 7 10-40 2-90-16-115z" fill="#d9b48c"/>
-      <path d="M54 118c26 6 66 6 92 0" stroke="#c9472f" stroke-width="5" fill="none"/>
-      <path d="M68 92c20 4 44 4 64 0" stroke="#c9472f" stroke-width="4" fill="none"/>
-      <circle cx="100" cy="22" r="9" fill="#d9b48c"/><circle cx="97" cy="19" r="3" fill="#fff6"/>
-      <path d="M140 30c-6-12 6-16 0-28M160 48c-6-12 6-16 0-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
-    </svg>
   </div>
 </header>
 
@@ -422,9 +411,9 @@ function weekView(){
 
 function render(){
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
-  $('#nf').textContent=favs.length;
+  $('#nf').textContent=favs.length||'';
   $('#nh').textContent=ban.length+hid.length||'';
-  $('#nc').textContent=shop.filter(x=>!x.ok).length;
+  $('#nc').textContent=shop.filter(x=>!x.ok).length||'';
   $('#tools').hidden=st.tab==='courses'||st.tab==='semaine';
   $('#q').value=st.q;$('#fast').setAttribute('aria-pressed',st.fast);
   const v=$('#view');
@@ -516,7 +505,7 @@ document.addEventListener('click',e=>{
   if(t.id==='clr-ok'){shop=shop.filter(x=>!x.ok);save('atf-shop',shop);render();return}
   if(t.id==='copy'){const txt=shop.filter(x=>!x.ok).map(x=>'- '+x.t).join('\n');navigator.clipboard.writeText(txt).then(()=>toast('Liste copiée'),()=>toast('Copie impossible ici'));return}
 });
-document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s!=null){shop[s].ok=e.target.checked;save('atf-shop',shop);$('#nc').textContent=shop.filter(x=>!x.ok).length}});
+document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s!=null){shop[s].ok=e.target.checked;save('atf-shop',shop);$('#nc').textContent=shop.filter(x=>!x.ok).length||''}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,[data-step],h3[data-id]')){e.preventDefault();e.target.click()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('#dlg').addEventListener('close',()=>{st.open=null});
