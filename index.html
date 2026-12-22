@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>À table, en famille</title>
-<meta name="claude:search" content="Une petite appli de recettes familiales faciles pour débutants, sans porc : repas du soir et goûters qui plaisent aux adultes comme aux tout-petits, avec les fruits et légumes de saison au Maroc. On filtre par légume, on retire les aliments et recettes dont on ne veut plus, on compose un menu de la semaine, on ajuste les portions, on coche les étapes et on remplit une liste de courses. Style chaleureux rouge tomate et jaune, comme un carnet de cuisine illustré.">
+<meta name="claude:search" content="Une petite appli de recettes familiales faciles pour débutants, sans porc : repas du soir et goûters qui plaisent aux adultes comme aux tout-petits, avec les fruits et légumes de saison au Maroc. On filtre par légume, on retire les aliments et recettes dont on ne veut plus, on garde la liste des recettes déjà cuisinées, on compose un menu de la semaine, on ajuste les portions, on coche les étapes et on remplit une liste de courses. Style chaleureux rouge tomate et jaune, comme un carnet de cuisine illustré.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,7 +35,8 @@ header p{margin:10px 0 22px;max-width:38em;font-size:17px;opacity:.95}
 header svg{width:clamp(100px,18vw,190px);height:auto;display:block;margin-bottom:-6px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;white-space:nowrap;border:0;background:#fff3;color:#fff;padding:10px 8px;min-height:44px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
-@media(max-width:420px){nav{gap:3px}nav button{padding:10px 5px;font-size:14px}nav b{margin-left:2px;padding:0 5px}}
+@media(max-width:480px){nav{gap:2px;margin-inline:-8px}nav button{padding:10px 4px;font-size:13px}nav b{margin-left:2px;padding:0 5px;font-size:13px}}
+@media(max-width:375px){nav button{padding:10px 2px}nav b{padding:0 4px}}
 nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 nav b:empty{display:none}nav b{background:var(--sun);color:#2b1a12;border-radius:20px;padding:0 7px;font-size:13px;margin-left:4px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:20px 4px}
@@ -100,6 +101,8 @@ ol.st p{margin:6px 0 0}
 .kid{background:var(--sunl)}
 .help{background:var(--leafl)}
 .note{font-size:14px;color:var(--soft)}
+.meta.did{color:var(--leaf)}
+.donebox{margin-top:18px;padding:14px 16px;border-radius:16px;border:2px dashed var(--line)}.donebox p{margin:0}.donebox .row{margin:10px 0 0}
 .shop{max-width:640px;padding-block:12px 40px}
 .shop ul{padding:0;margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
@@ -133,6 +136,7 @@ footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var
         <button data-tab="gouter" aria-pressed="false">Goûters</button>
         <button data-tab="semaine" aria-pressed="false">Semaine</button>
         <button data-tab="fav" aria-pressed="false">Favoris <b id="nf">0</b></button>
+        <button data-tab="faites" aria-pressed="false">Faites <b id="nd"></b></button>
         <button data-tab="courses" aria-pressed="false">Courses <b id="nc">0</b></button>
       </nav>
     </div>
@@ -301,9 +305,9 @@ const R=[
  g:[[2,'','pommes'],[200,'g','de farine'],[70,'g','de sucre'],[2,'','œufs'],[10,'cl','de lait'],[70,'g','de beurre fondu'],[1,'sachet','de levure chimique'],[1,'c. à café','de cannelle']],
  s:['Préchauffe le four à 180 °C. Mets des caissettes dans un moule à muffins (12).','Épluche les pommes et coupe-les en tout petits dés.','Mélange farine, sucre, levure et cannelle dans un saladier.','Dans un bol, bats les œufs, le lait et le beurre fondu. Verse sur la farine, mélange rapidement, puis ajoute les pommes.','Remplis les caissettes aux 2/3 et enfourne 20 min.'],
  k:'Format idéal pour les petites mains. Se congèle très bien.',h:'Remplir les caissettes avec une cuillère.'},
-{id:'tarte-pommes',n:'Tarte aux pommes, pâte maison',c:'gouter',i:'gateau',t:80,d:'Facile',p:'',v:['pomme'],
+{id:'tarte-pommes',n:'Tarte aux pommes, pâte maison',c:'gouter',i:'gateau',t:90,d:'Facile',p:'',v:['pomme'],
  g:[[250,'g','de farine'],[125,'g','de beurre bien froid'],[1,'c. à soupe','de sucre (pour la pâte)'],[5,'c. à soupe','d’eau très froide'],[null,'','une pincée de sel'],[5,'','pommes'],[2,'c. à soupe','de sucre (pour les pommes)'],[20,'g','de beurre (pour les pommes)'],[1,'c. à café','de cannelle (facultatif)'],[2,'c. à soupe','de confiture d’abricot (facultatif, pour la brillance)']],
- s:['La pâte : mets la farine, le sucre et le sel dans un saladier. Ajoute le beurre froid coupé en petits cubes.','Frotte le beurre et la farine entre le bout de tes doigts, comme pour faire du sable, jusqu’à ce qu’il n’y ait plus de morceaux de beurre (3 à 4 min). Va vite : le beurre ne doit pas fondre.','Ajoute l’eau froide cuillère par cuillère en mélangeant avec une fourchette, puis rassemble à la main en boule. Si ça s’effrite, ajoute 1 cuillère d’eau. Ne pétris pas trop : juste le temps de former la boule.','Aplatis la boule en galette, emballe-la dans du film ou un sac, et mets-la 30 min au frigo. C’est ce qui la rend facile à étaler.','Préchauffe le four à 180 °C. Étale la pâte entre deux feuilles de papier cuisson avec un rouleau (ou une bouteille propre), en un disque un peu plus grand que le moule.','Retire la feuille du dessus, retourne la pâte dans le moule et enlève l’autre feuille. Appuie doucement dans les bords. Si elle se déchire, recolle avec les doigts : ça ne se verra pas. Pique le fond à la fourchette.','Épluche les pommes, coupe-les en quatre, retire le cœur, puis coupe chaque quart en tranches fines. Range-les en cercles sur la pâte, comme des tuiles.','Saupoudre de sucre et de cannelle, pose des petits morceaux de beurre dessus. Enfourne 40 à 45 min, jusqu’à ce que la pâte soit bien dorée.','Tiède, étale la confiture au pinceau ou au dos d’une cuillère.'],
+ s:['La pâte : mets la farine, le sucre et le sel dans un saladier. Ajoute le beurre froid coupé en petits cubes.','Frotte le beurre et la farine entre le bout de tes doigts, comme pour faire du sable, jusqu’à ce qu’il n’y ait plus de morceaux de beurre (3 à 4 min). Va vite : le beurre ne doit pas fondre.','Ajoute l’eau froide cuillère par cuillère en mélangeant avec une fourchette, puis rassemble à la main en boule. Si ça s’effrite, ajoute 1 cuillère d’eau. Ne pétris pas trop : juste le temps de former la boule.','Aplatis la boule en galette, emballe-la dans du film ou un sac, et mets-la 30 min au frigo. C’est ce qui la rend facile à étaler.','Préchauffe le four à 180 °C. Étale la pâte entre deux feuilles de papier cuisson avec un rouleau (ou une bouteille propre), en un disque un peu plus grand que le moule.','Retire la feuille du dessus, retourne la pâte dans le moule et enlève l’autre feuille. Appuie doucement dans les bords. Si elle se déchire, recolle avec les doigts : ça ne se verra pas. Pique le fond à la fourchette.','Épluche les pommes, coupe-les en quatre, retire le cœur, puis coupe chaque quart en tranches fines. Range-les en cercles sur la pâte, comme des tuiles.','Saupoudre de sucre et de cannelle, pose des petits morceaux de beurre dessus. Enfourne 50 à 55 min, jusqu’à ce que la pâte et le bord des pommes soient bien dorés. Si elle sort du frigo, compte 5 min de plus.','Tiède, étale la confiture au pinceau ou au dos d’une cuillère.'],
  k:'Laisse bien tiédir : les pommes restent très chaudes à l’intérieur. Coupe la part de la petite en petits morceaux.',h:'Sabler la farine et le beurre avec les doigts (ils adorent), ranger les pommes en rond et saupoudrer le sucre.'},
 {id:'compote',n:'Compote pomme poire',c:'gouter',i:'fruit',t:25,d:'Très facile',p:'',v:['pomme','poire'],
  g:[[4,'','pommes'],[2,'','poires'],[5,'cl','d’eau'],[null,'','cannelle (facultatif)']],
@@ -350,6 +354,11 @@ let favs=load('atf-favs',[]).filter(byId);
 let shop=load('atf-shop',[]);
 let week=load('atf-week',[]).filter(byId);
 let ban=load('atf-ban',[]),hid=load('atf-hid',[]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const jour=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
+/* recettes déjà faites : {id:{n:nombre de fois, d:'AAAA-MM-JJ' dernière fois}} ; la tarte aux pommes du 21 décembre est déjà notée */
+let done=load('atf-done',null);if(!done||typeof done!=='object'){done={'tarte-pommes':{n:1,d:'2026-12-21'}};save('atf-done',done)}
+for(const k of Object.keys(done))if(!byId(k))delete done[k];
 const norm=x=>x.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const hay=r=>norm([r.n,...r.g.map(g=>g[2]),...r.v.map(k=>SAI[k][0]),r.p==='poisson'?'poisson':''].join(' | '));
 const hits=(w,r)=>{const e=norm(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return!!e&&new RegExp('(^|[^a-z])'+e+'s?(?![a-z])(?!s? de terre)').test(hay(r))};
@@ -379,11 +388,11 @@ function card(r){
   const on=favs.includes(r.id),off=r.v.length&&!saison(r);
   return `<article class="card${off?' off':''}" data-id="${r.id}" role="button" tabindex="0" aria-label="${esc(r.n)}">
     <div class="pic" style="background:${BG[r.i]}">${ICON[r.i]}${badge(r)}<button class="fav" data-fav="${r.id}" aria-label="${on?'Retirer des':'Ajouter aux'} favoris" aria-pressed="${on}">${heart(on)}</button></div>
-    <div class="t"><h3>${esc(r.n)}</h3><div class="meta"><span>${r.t} min</span><span>${r.d}</span>${off?'<span>Hors saison</span>':''}</div></div></article>`;
+    <div class="t"><h3>${esc(r.n)}</h3><div class="meta"><span>${r.t} min</span><span>${r.d}</span>${off?'<span>Hors saison</span>':''}</div>${done[r.id]?`<div class="meta did"><span>✓ Faite le ${jour(done[r.id].d)}${done[r.id].n>1?' · '+done[r.id].n+' fois':''}</span></div>`:''}</div></article>`;
 }
 
 function pills(){
-  const used=[...new Set(R.filter(r=>visible(r)&&(st.tab==='fav'||r.c===st.tab)).flatMap(r=>r.v))].filter(ok);
+  const used=[...new Set(R.filter(r=>visible(r)&&(st.tab==='fav'||st.tab==='faites'||r.c===st.tab)).flatMap(r=>r.v))].filter(ok);
   const order=Object.keys(SAI).filter(k=>used.includes(k));
   $('#pills').innerHTML=`<span>Au marché en ${MOIS} :</span><button class="chip" data-veg="" aria-pressed="${!st.veg}">Tout</button>`+
     order.map(k=>`<button class="chip${BASE.includes(k)?'':' s'}" data-veg="${k}" aria-pressed="${st.veg===k}">${SAI[k][0]}</button>`).join('');
@@ -416,22 +425,23 @@ function weekView(){
 function render(){
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
   $('#nf').textContent=favs.length||'';
+  $('#nd').textContent=Object.keys(done).length||'';
   $('#nh').textContent=ban.length+hid.length||'';
   $('#nc').textContent=shop.filter(x=>!x.ok).length||'';
-  $('#tools').hidden=st.tab==='courses'||st.tab==='semaine';
+  $('#tools').hidden=st.tab==='courses'||st.tab==='semaine'||st.tab==='faites';
   $('#q').value=st.q;$('#fast').setAttribute('aria-pressed',st.fast);
   const v=$('#view');
   if(st.tab==='courses'){v.innerHTML=shopView();return}
   if(st.tab==='semaine'){if(week.length<7){week=makeWeek()}week.forEach((id,i)=>{if(!visible(byId(id)))pickDay(i)});save('atf-week',week);v.innerHTML=weekView();return}
   pills();
   const q=st.q.trim().toLowerCase();
-  let list=R.filter(visible).filter(r=>st.tab==='fav'?favs.includes(r.id):r.c===st.tab)
+  let list=R.filter(r=>st.tab==='faites'?!!done[r.id]:visible(r)).filter(r=>st.tab==='fav'?favs.includes(r.id):st.tab==='faites'?true:r.c===st.tab)
     .filter(r=>!st.fast||r.t<=30)
     .filter(r=>!st.veg||r.v.includes(st.veg))
     .filter(r=>!q||(r.n+' '+r.g.map(g=>g[2]).join(' ')).toLowerCase().includes(q))
-    .sort((a,b)=>(a.v.length&&!saison(a))-(b.v.length&&!saison(b)));
+    .sort((a,b)=>st.tab==='faites'?done[b.id].d.localeCompare(done[a.id].d):(a.v.length&&!saison(a))-(b.v.length&&!saison(b)));
   v.innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`
-    :`<p class="empty">${st.tab==='fav'&&!favs.length?'Touche le cœur d’une recette pour la retrouver ici. Pratique pour les plats qui ont plu.':'Aucune recette ne correspond. Essaie un autre légume ou un autre mot.'}</p>`;
+    :`<p class="empty">${st.tab==='faites'&&!Object.keys(done).length?'Quand tu as cuisiné une recette, ouvre-la et touche « Je l’ai faite » en bas des étapes : elle arrivera ici.':st.tab==='fav'&&!favs.length?'Touche le cœur d’une recette pour la retrouver ici. Pratique pour les plats qui ont plu.':'Aucune recette ne correspond. Essaie un autre légume ou un autre mot.'}</p>`;
 }
 
 function shopView(){
@@ -457,6 +467,7 @@ function fiche(){
       <h3>Étapes</h3>
       <ol class="st">${r.s.map((s,i)=>`<li class="${st.done.includes(i)?'ok':''}" data-step="${i}" tabindex="0"><p>${esc(s)}</p></li>`).join('')}</ol>
       <p class="note">Touche une étape quand elle est faite.</p>
+      <div class="donebox">${done[r.id]?`<p><b>Déjà faite ${done[r.id].n>1?done[r.id].n+' fois':''}</b>, la dernière fois le ${jour(done[r.id].d)}.</p><div class="row"><button class="big" id="did">Je l’ai refaite aujourd’hui</button><button class="ghost" id="undid">Retirer des recettes faites</button></div>`:`<button class="big" id="did">Je l’ai faite</button>`}</div>
       <div class="tip kid"><h4>Pour les petits</h4><p>${esc(r.k)}</p></div>
       <div class="tip help"><h4>Ils peuvent aider</h4><p>${esc(r.h)}</p></div>
     </div>
@@ -498,6 +509,8 @@ document.addEventListener('click',e=>{
   if(t.closest('#pan'))return;
   if(t.id==='close'){$('#dlg').close();return}
   if(t.id==='hid'||t.closest('#hid')){panel();return}
+  if(t.id==='did'){const r=byId(st.open);const o=done[r.id];done[r.id]={n:(o?.n||0)+1,d:today()};save('atf-done',done);render();fiche();toast('Bravo ! Recette ajoutée à « Faites »');return}
+  if(t.id==='undid'){delete done[st.open];save('atf-done',done);render();fiche();return}
   if(t.id==='hide'){const r=byId(st.open);hid=[...hid,r.id];save('atf-hid',hid);$('#dlg').close();render();toast('« '+r.n+' » ne sera plus proposée');return}
   if(t.id==='pm'||t.id==='pp'){st.por=Math.min(12,Math.max(1,st.por+(t.id==='pp'?1:-1)));fiche();return}
   if(t.id==='add'){const r=byId(st.open);addShop(r.g.filter((g,i)=>!$('#g'+i).checked&&g[0]!=null).map(g=>({t:line(g,st.por),r:r.n,ok:false})));return}

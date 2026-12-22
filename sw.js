@@ -1,5 +1,5 @@
 // Garde l'appli disponible hors connexion : on sert la copie en cache, puis on la met à jour en arrière-plan.
-const C = 'a-table-v5';
+const C = 'a-table-v6';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'manifest.json', 'icon-192.png']))); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('fetch', e => {
