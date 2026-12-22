@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>À table, en famille</title>
-<meta name="claude:search" content="Une petite appli de recettes familiales faciles pour débutants, sans porc : repas du soir et goûters qui plaisent aux adultes comme aux tout-petits, avec les fruits et légumes de saison au Maroc. On filtre par légume, on retire les aliments et recettes dont on ne veut plus, on garde la liste des recettes déjà cuisinées, on compose un menu de la semaine, on ajuste les portions, on coche les étapes et on remplit une liste de courses. Style chaleureux rouge tomate et jaune, comme un carnet de cuisine illustré.">
+<meta name="claude:search" content="Une petite appli de recettes familiales faciles pour débutants, sans porc : repas du soir et goûters qui plaisent aux adultes comme aux tout-petits, avec les fruits et légumes de saison au Maroc. On filtre par légume, on garde la liste des recettes déjà cuisinées, on ajuste les portions et on coche les étapes. Style chaleureux terracotta et jaune, comme un carnet de cuisine illustré.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,15 +61,6 @@ nav b:empty{display:none}nav b{background:var(--sun);color:#2b1a12;border-radius
 .card h3{font-size:20px;font-weight:600}
 .meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--soft);font-size:14px;font-weight:700}
 .empty{padding:40px 0 60px;color:var(--soft);font-size:17px}
-/* semaine */
-.week{display:grid;gap:10px;padding-block:12px 40px;max-width:820px}
-.day{display:grid;grid-template-columns:76px 64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:8px 12px 8px 16px;box-shadow:0 1px 0 var(--line)}
-.day>b{font-family:Fredoka,sans-serif;font-size:19px}
-.day .ic{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
-.day .ic svg{width:54px;height:54px}
-.day h3{font-size:18px;font-weight:600;cursor:pointer}
-.day h3:hover{text-decoration:underline}
-@media(max-width:560px){.day{grid-template-columns:72px minmax(0,1fr) auto;gap:8px;padding-left:12px}.day .ic{display:none}.day>b{font-size:15px}.day h3{font-size:16px}}
 /* fiche */
 dialog{border:0;padding:0;width:min(860px,100%);max-width:100%;max-height:100%;height:100%;margin:0 auto;background:var(--bg);color:var(--ink)}
 @media(min-width:700px){dialog{height:auto;max-height:92vh;margin-top:4vh;border-radius:24px}}
@@ -103,25 +94,9 @@ ol.st p{margin:6px 0 0}
 .note{font-size:14px;color:var(--soft)}
 .meta.did{color:var(--leaf)}
 .donebox{margin-top:18px;padding:14px 16px;border-radius:16px;border:2px dashed var(--line)}.donebox p{margin:0}.donebox .row{margin:10px 0 0}
-.shop{max-width:640px;padding-block:12px 40px}
-.shop ul{padding:0;margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .ghost{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 16px;min-height:44px;font-weight:700}
-.bases{background:var(--sun);color:#2b1a12;padding-block:36px 44px}
-.bases h2{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
-.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px}
-.bg div{border-top:3px solid #2b1a12;padding-top:10px}
-.bg h3{font-size:19px;margin-bottom:4px;font-weight:600}
-.bg p{margin:0}
 footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px}
-.pb{padding:20px max(16px,3vw) 32px}
-.pb p{margin:0 0 4px}
-.pb form input{flex:1 1 200px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--card);font-size:16px}
-.pb h3{font-size:20px;margin:22px 0 8px}
-.tag{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:4px 4px 4px 14px;margin:0 8px 8px 0;font-weight:700}
-.tag button{width:36px;height:36px;border-radius:50%;border:0;background:var(--sunl);font-weight:800;font-size:18px}
-.hl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
-#nh:empty{display:none}#nh{background:var(--sun);color:#2b1a12;border-radius:20px;padding:0 7px;font-size:13px;margin-left:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -134,10 +109,8 @@ footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var
       <nav id="nav">
         <button data-tab="repas" aria-pressed="true">Repas</button>
         <button data-tab="gouter" aria-pressed="false">Goûters</button>
-        <button data-tab="semaine" aria-pressed="false">Semaine</button>
         <button data-tab="fav" aria-pressed="false">Favoris <b id="nf">0</b></button>
         <button data-tab="faites" aria-pressed="false">Faites <b id="nd"></b></button>
-        <button data-tab="courses" aria-pressed="false">Courses <b id="nc">0</b></button>
       </nav>
     </div>
   </div>
@@ -149,31 +122,15 @@ footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var
       <input type="search" id="q" placeholder="Chercher : poulet, lentilles, banane…" aria-label="Chercher une recette">
       <button class="chip" id="fast" aria-pressed="false">30 min max</button>
       <button class="big" id="rand">Une idée au hasard</button>
-      <button class="ghost" id="hid">Ce qu’on ne mange pas <b id="nh"></b></button>
     </div>
     <div class="pills" id="pills"></div>
   </div>
   <div id="view"></div>
 </main>
 
-<section class="bases">
-  <div class="wrap">
-    <h2>Les bases quand on débute</h2>
-    <div class="bg" id="bases"></div>
-  </div>
-</section>
-<footer class="wrap">Quantités pour 2 adultes et 2 petits (4 portions), à ajuster avec + et −. Les saisons sont celles des marchés marocains, à quelques semaines près selon les régions. Favoris, menu et courses restent enregistrés dans ce navigateur.</footer>
+<footer class="wrap">Quantités pour 2 adultes et 2 petits (4 portions), à ajuster avec + et −. Les saisons sont celles des marchés marocains, à quelques semaines près selon les régions. Favoris et recettes faites restent enregistrés sur ce téléphone.</footer>
 
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<dialog id="pan" aria-labelledby="pt">
-  <div class="fh"><div></div><h2 id="pt">Ce qu’on ne mange pas</h2><button class="x" id="pclose" aria-label="Fermer">×</button></div>
-  <div class="pb">
-    <p>Écris un aliment que la famille n’aime pas : toutes les recettes qui en contiennent disparaissent.</p>
-    <form id="bf" class="row"><input id="bw" list="bl" placeholder="Ex. : épinards, thon, olives" aria-label="Aliment à retirer" autocomplete="off"><button class="big">Retirer</button></form>
-    <datalist id="bl"></datalist>
-    <div id="pbody"></div>
-  </div>
-</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -335,14 +292,6 @@ const R=[
  k:'Doux et facile à avaler pour la petite.',h:'Saupoudrer la cannelle.'}
 ];
 
-const BASES=[
-['Lis toute la recette avant','Ça évite la surprise du « laisser reposer 30 min » au dernier moment.'],
-['Sors tout avant d’allumer le feu','Ingrédients et ustensiles sur le plan de travail : on cuisine sans courir.'],
-['Feu moyen, toujours','Le feu vif brûle avant de cuire. Dans le doute, baisse.'],
-['Sale peu, épice doux','Les petits de 2 et 4 ans ont besoin de très peu de sel et pas de piment. Les adultes en rajoutent à table.'],
-['Les aliments ronds, on les coupe','Raisin, olives, tomates cerises, pois chiches : en 4 ou écrasés jusqu’à 4-5 ans. Pas de noix ni d’amandes entières.'],
-['Le poisson sans peur des arêtes','Commence par le thon en boîte, puis les filets surgelés marqués « sans arêtes ». Passe toujours tes doigts dessus avant de cuire.']
-];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -351,18 +300,11 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const byId=id=>R.find(x=>x.id===id);
 let st={tab:'repas',q:'',fast:false,veg:'',open:null,por:4,done:[],...(window.claude?.hot?.data||{})};
 let favs=load('atf-favs',[]).filter(byId);
-let shop=load('atf-shop',[]);
-let week=load('atf-week',[]).filter(byId);
-let ban=load('atf-ban',[]),hid=load('atf-hid',[]);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const jour=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
 /* recettes déjà faites : {id:{n:nombre de fois, d:'AAAA-MM-JJ' dernière fois}} ; la tarte aux pommes du 21 décembre est déjà notée */
 let done=load('atf-done',null);if(!done||typeof done!=='object'){done={'tarte-pommes':{n:1,d:'2026-12-21'}};save('atf-done',done)}
 for(const k of Object.keys(done))if(!byId(k))delete done[k];
-const norm=x=>x.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const hay=r=>norm([r.n,...r.g.map(g=>g[2]),...r.v.map(k=>SAI[k][0]),r.p==='poisson'?'poisson':''].join(' | '));
-const hits=(w,r)=>{const e=norm(w).trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return!!e&&new RegExp('(^|[^a-z])'+e+'s?(?![a-z])(?!s? de terre)').test(hay(r))};
-const visible=r=>!hid.includes(r.id)&&!ban.some(w=>hits(w,r));
 
 const saison=r=>r.v.length&&r.v.every(ok);
 const vedette=r=>r.v.filter(k=>!BASE.includes(k)&&ok(k)).map(k=>SAI[k][0]);
@@ -392,50 +334,23 @@ function card(r){
 }
 
 function pills(){
-  const used=[...new Set(R.filter(r=>visible(r)&&(st.tab==='fav'||st.tab==='faites'||r.c===st.tab)).flatMap(r=>r.v))].filter(ok);
+  const used=[...new Set(R.filter(r=>(st.tab==='fav'||st.tab==='faites'||r.c===st.tab)).flatMap(r=>r.v))].filter(ok);
   const order=Object.keys(SAI).filter(k=>used.includes(k));
   $('#pills').innerHTML=`<span>Au marché en ${MOIS} :</span><button class="chip" data-veg="" aria-pressed="${!st.veg}">Tout</button>`+
     order.map(k=>`<button class="chip${BASE.includes(k)?'':' s'}" data-veg="${k}" aria-pressed="${st.veg===k}">${SAI[k][0]}</button>`).join('');
-}
-
-/* menu de la semaine : 7 repas de saison, pas deux fois la même viande d'affilée, 1 poisson max */
-function makeWeek(){
-  const pool=R.filter(r=>r.c==='repas'&&visible(r)&&(!r.v.length||saison(r))).sort(()=>Math.random()-.5);
-  const out=[];let fish=0;
-  for(const r of pool){if(out.length===7)break;const last=out[out.length-1];
-    if(last&&last.p===r.p)continue;if(r.p==='poisson'&&fish)continue;
-    if(r.p==='poisson')fish++;out.push(r)}
-  for(const r of pool){if(out.length===7)break;if(!out.includes(r))out.push(r)}
-  return out.map(r=>r.id);
-}
-function pickDay(i){
-  const used=new Set(week);const prev=byId(week[i-1]),next=byId(week[i+1]);
-  const c=R.filter(r=>r.c==='repas'&&visible(r)&&!used.has(r.id)&&(!r.v.length||saison(r))&&r.p!==prev?.p&&r.p!==next?.p);
-  const l=c.length?c:R.filter(r=>r.c==='repas'&&visible(r)&&!used.has(r.id));
-  if(l.length)week[i]=l[Math.floor(Math.random()*l.length)].id;
-}
-function swapDay(i){pickDay(i);save('atf-week',week);render()}
-const JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-function weekView(){
-  return `<div class="row"><button class="big" id="wall">Tout ajouter aux courses</button><button class="ghost" id="wnew">Nouveau menu</button></div>
-  <p class="note">7 dîners de saison, sans répéter la même viande deux soirs de suite. Touche « Changer » si un plat ne vous dit rien.</p>
-  <div class="week">${week.map((id,i)=>{const r=byId(id);return`<div class="day"><b>${JOURS[i]}</b><div class="ic" style="background:${BG[r.i]}">${ICON[r.i]}</div><div><h3 data-id="${r.id}" tabindex="0" role="button">${esc(r.n)}</h3><div class="meta"><span>${r.t} min</span><span>${r.d}</span></div></div><button class="ghost" data-swap="${i}">Changer</button></div>`}).join('')}</div>`;
 }
 
 function render(){
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
   $('#nf').textContent=favs.length||'';
   $('#nd').textContent=Object.keys(done).length||'';
-  $('#nh').textContent=ban.length+hid.length||'';
-  $('#nc').textContent=shop.filter(x=>!x.ok).length||'';
-  $('#tools').hidden=st.tab==='courses'||st.tab==='semaine'||st.tab==='faites';
+  if(!['repas','gouter','fav','faites'].includes(st.tab))st.tab='repas';
+  $('#tools').hidden=st.tab==='faites';
   $('#q').value=st.q;$('#fast').setAttribute('aria-pressed',st.fast);
   const v=$('#view');
-  if(st.tab==='courses'){v.innerHTML=shopView();return}
-  if(st.tab==='semaine'){if(week.length<7){week=makeWeek()}week.forEach((id,i)=>{if(!visible(byId(id)))pickDay(i)});save('atf-week',week);v.innerHTML=weekView();return}
   pills();
   const q=st.q.trim().toLowerCase();
-  let list=R.filter(r=>st.tab==='faites'?!!done[r.id]:visible(r)).filter(r=>st.tab==='fav'?favs.includes(r.id):st.tab==='faites'?true:r.c===st.tab)
+  let list=R.filter(r=>st.tab==='fav'?favs.includes(r.id):st.tab==='faites'?!!done[r.id]:r.c===st.tab)
     .filter(r=>!st.fast||r.t<=30)
     .filter(r=>!st.veg||r.v.includes(st.veg))
     .filter(r=>!q||(r.n+' '+r.g.map(g=>g[2]).join(' ')).toLowerCase().includes(q))
@@ -444,11 +359,6 @@ function render(){
     :`<p class="empty">${st.tab==='faites'&&!Object.keys(done).length?'Quand tu as cuisiné une recette, ouvre-la et touche « Je l’ai faite » en bas des étapes : elle arrivera ici.':st.tab==='fav'&&!favs.length?'Touche le cœur d’une recette pour la retrouver ici. Pratique pour les plats qui ont plu.':'Aucune recette ne correspond. Essaie un autre légume ou un autre mot.'}</p>`;
 }
 
-function shopView(){
-  if(!shop.length)return`<div class="shop"><p class="empty">Ta liste est vide. Ouvre une recette ou ton menu de la semaine et touche « Ajouter aux courses ».</p></div>`;
-  return `<div class="shop"><div class="row"><button class="big" id="copy">Copier la liste</button><button class="ghost" id="clr-ok">Retirer ce qui est coché</button><button class="ghost" id="clr">Tout effacer</button></div>
-  <ul class="ing">${shop.map((x,i)=>`<li><label><input type="checkbox" data-s="${i}" ${x.ok?'checked':''}><span>${esc(x.t)} <span class="note">· ${esc(x.r)}</span></span></label></li>`).join('')}</ul></div>`;
-}
 
 function fiche(){
   const d=$('#dlg');const r=byId(st.open);
@@ -460,8 +370,7 @@ function fiche(){
       <h3>Ingrédients</h3>
       <div class="por"><button id="pm" aria-label="Moins de portions">−</button><span>${st.por}</span><button id="pp" aria-label="Plus de portions">+</button> portions</div>
       <ul class="ing">${r.g.map((g,i)=>`<li><label><input type="checkbox" id="g${i}"><span>${esc(line(g,st.por))}</span></label></li>`).join('')}</ul>
-      <div class="row"><button class="big" id="add">Ajouter aux courses</button><button class="ghost" data-fav="${r.id}" aria-pressed="${on}">${on?'Dans mes favoris':'Mettre en favori'}</button><button class="ghost" id="hide">Ne plus proposer</button></div>
-      <p class="note">Coche ce que tu as déjà avant d’ajouter : seul le reste part dans la liste.</p>
+      <div class="row"><button class="ghost" data-fav="${r.id}" aria-pressed="${on}">${on?'Dans mes favoris':'Mettre en favori'}</button></div>
     </div>
     <div>
       <h3>Étapes</h3>
@@ -478,51 +387,21 @@ function fiche(){
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1800)}
 function openR(id){st.open=id;st.por=4;st.done=[];fiche()}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save('atf-favs',favs);render();if(st.open)fiche()}
-function addShop(items){shop=[...shop,...items];save('atf-shop',shop);render();toast(items.length+' ingrédient'+(items.length>1?'s':'')+' ajouté'+(items.length>1?'s':''))}
-
-function panel(){
-  const tags=ban.map((w,i)=>{const n=R.filter(r=>hits(w,r)).length;return`<span class="tag">${esc(w)} <span class="note">${n} recette${n>1?'s':''}</span><button data-unban="${i}" aria-label="Remettre ${esc(w)}">×</button></span>`}).join('');
-  const hl=hid.map(id=>byId(id)).filter(Boolean).map(r=>`<div class="hl"><span>${esc(r.n)}</span><button class="ghost" data-unhide="${r.id}">Remettre</button></div>`).join('');
-  $('#pbody').innerHTML=`<h3>Aliments retirés</h3>${tags||'<p class="note">Aucun pour l’instant.</p>'}<h3>Recettes retirées</h3>${hl||'<p class="note">Aucune. Dans une recette, touche « Ne plus proposer ».</p>'}`;
-  const words=[...new Set([...Object.values(SAI).map(x=>x[0]),'Poisson','Thon','Poulet','Bœuf','Œufs','Olives','Pois chiches','Lentilles','Lait de coco','Champignons','Fromage','Crème','Miel','Chocolat','Noix de coco','Avoine','Riz','Pâtes'])];
-  $('#bl').innerHTML=words.map(w=>`<option value="${esc(w)}">`).join('');
-  if(!$('#pan').open)$('#pan').showModal();
-}
-$('#bf').addEventListener('submit',e=>{e.preventDefault();const w=$('#bw').value.trim();if(!w)return;
-  if(!ban.some(x=>norm(x)===norm(w))){ban=[...ban,w];save('atf-ban',ban)}
-  const n=R.filter(r=>hits(w,r)).length;$('#bw').value='';panel();render();toast(n?n+' recette'+(n>1?'s':'')+' retirée'+(n>1?'s':''):'Aucune recette n’en contient');});
-$('#pan').addEventListener('click',e=>{const t=e.target;
-  if(t.id==='pclose'||t.id==='pan'){$('#pan').close();return}
-  if(t.dataset.unban!=null){ban=ban.filter((x,i)=>i!==+t.dataset.unban);save('atf-ban',ban);panel();render();return}
-  if(t.dataset.unhide){hid=hid.filter(x=>x!==t.dataset.unhide);save('atf-hid',hid);panel();render()}});
-
-$('#bases').innerHTML=BASES.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 document.addEventListener('click',e=>{
   const t=e.target;
   const f=t.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
   const nb=t.closest('#nav button');if(nb){st.tab=nb.dataset.tab;st.veg='';render();return}
   const vg=t.closest('[data-veg]');if(vg){st.veg=vg.dataset.veg;render();return}
-  const sw=t.closest('[data-swap]');if(sw){swapDay(+sw.dataset.swap);return}
   const c=t.closest('[data-id]');if(c){openR(c.dataset.id);return}
   const sp=t.closest('[data-step]');if(sp){const i=+sp.dataset.step;st.done=st.done.includes(i)?st.done.filter(x=>x!==i):[...st.done,i];sp.classList.toggle('ok');return}
-  if(t.closest('#pan'))return;
   if(t.id==='close'){$('#dlg').close();return}
-  if(t.id==='hid'||t.closest('#hid')){panel();return}
   if(t.id==='did'){const r=byId(st.open);const o=done[r.id];done[r.id]={n:(o?.n||0)+1,d:today()};save('atf-done',done);render();fiche();toast('Bravo ! Recette ajoutée à « Faites »');return}
   if(t.id==='undid'){delete done[st.open];save('atf-done',done);render();fiche();return}
-  if(t.id==='hide'){const r=byId(st.open);hid=[...hid,r.id];save('atf-hid',hid);$('#dlg').close();render();toast('« '+r.n+' » ne sera plus proposée');return}
   if(t.id==='pm'||t.id==='pp'){st.por=Math.min(12,Math.max(1,st.por+(t.id==='pp'?1:-1)));fiche();return}
-  if(t.id==='add'){const r=byId(st.open);addShop(r.g.filter((g,i)=>!$('#g'+i).checked&&g[0]!=null).map(g=>({t:line(g,st.por),r:r.n,ok:false})));return}
-  if(t.id==='wall'){addShop(week.flatMap(id=>{const r=byId(id);return r.g.filter(g=>g[0]!=null).map(g=>({t:line(g,4),r:r.n,ok:false}))}));return}
-  if(t.id==='wnew'){week=makeWeek();save('atf-week',week);render();return}
   if(t.id==='fast'){st.fast=!st.fast;render();return}
-  if(t.id==='rand'){const l=R.filter(r=>visible(r)&&r.c===(st.tab==='gouter'?'gouter':'repas')&&(!r.v.length||saison(r)));if(!l.length)return;openR(l[Math.floor(Math.random()*l.length)].id);return}
-  if(t.id==='clr'){shop=[];save('atf-shop',shop);render();return}
-  if(t.id==='clr-ok'){shop=shop.filter(x=>!x.ok);save('atf-shop',shop);render();return}
-  if(t.id==='copy'){const txt=shop.filter(x=>!x.ok).map(x=>'- '+x.t).join('\n');navigator.clipboard.writeText(txt).then(()=>toast('Liste copiée'),()=>toast('Copie impossible ici'));return}
+  if(t.id==='rand'){const l=R.filter(r=>r.c===(st.tab==='gouter'?'gouter':'repas')&&(!r.v.length||saison(r)));if(!l.length)return;openR(l[Math.floor(Math.random()*l.length)].id);return}
 });
-document.addEventListener('change',e=>{const s=e.target.dataset.s;if(s!=null){shop[s].ok=e.target.checked;save('atf-shop',shop);$('#nc').textContent=shop.filter(x=>!x.ok).length||''}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,[data-step],h3[data-id]')){e.preventDefault();e.target.click()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('#dlg').addEventListener('close',()=>{st.open=null});
