@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ma forme</title>
-<meta name="claude:search" content="Une appli personnelle simple pour un repas par jour (OMAD) : un compteur de jeûne montre ce qui se passe dans le corps heure par heure, un suivi de l’eau, les besoins nutritionnels calculés pour un homme (protéines, calcium, magnésium, fer…), un repas unique idéal avec quantités, et les aliments recommandés dans la Sunna comme les dattes, la nigelle et la talbina. Style chaleureux terracotta et jaune.">
-<meta name="theme-color" content="#b9603a">
+<meta name="claude:search" content="Une appli personnelle simple pour un repas par jour (OMAD) : un compteur de jeûne indique en direct ce qui se passe dans le corps, un suivi de l’eau, les besoins nutritionnels d’un homme avec, pour chacun (calcium, protéines, magnésium, fer…), les meilleurs aliments et leurs quantités, un repas unique idéal et les aliments recommandés dans la Sunna comme les dattes, la nigelle et la talbina. Thème vert frais, onglets en bas comme une appli mobile.">
+<meta name="theme-color" content="#1f8a4c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,8 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fffaf2,#1d1410);--card:light-dark(#ffffff,#2a1d17);--ink:light-dark(#2b1a12,#fbeee2);--soft:light-dark(#6e5547,#cdb6a6);
---red:#b9603a;--redd:light-dark(#93472a,#f0a07a);--sun:#ffc93c;--sunl:light-dark(#fff0c2,#3b2e12);--leaf:light-dark(#2f8a4a,#6fd08f);--leafl:light-dark(#e6f4ea,#173222);--line:light-dark(#efe1d0,#43302a);--track:light-dark(#f3e6d8,#3a2a22)}
+--bg:light-dark(#f2f9f3,#0e1a13);--card:light-dark(#ffffff,#16261c);--ink:light-dark(#10291a,#e8f5ec);--soft:light-dark(#4d6b58,#a3c2ae);
+--g:#1f8a4c;--gd:light-dark(#146b3a,#7fdca2);--gl:light-dark(#dff2e5,#1d3a28);--lime:#c6e94b;--sun:#ffd23f;--track:light-dark(#e2eee5,#24382b);--line:light-dark(#dcebdf,#2a4233);--warn:light-dark(#b5542a,#f2a37c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -27,97 +27,95 @@ h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:820px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--red);color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:5}
-nav{display:flex;gap:4px}
-nav button{flex:1 1 0;white-space:nowrap;border:0;background:#fff3;color:#fff;padding:10px 4px;min-height:46px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
-nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-main{padding-block:20px calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--g);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 0 12px}
+header h1{font-size:24px;font-weight:700}
+main{padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
 section[hidden]{display:none}
-.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line),0 6px 18px #6b3a1a12;margin-bottom:16px}
-.card>h2{font-size:24px;margin-bottom:10px}
+/* onglets en bas */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px #0b2a1612}
+nav button{flex:1 1 0;border:0;background:none;color:var(--soft);display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:56px;border-radius:14px;font-weight:800;font-size:13px}
+nav svg{width:26px;height:26px}
+nav button[aria-pressed=true]{color:var(--gd);background:var(--gl)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line),0 6px 18px #0b2a160d;margin-bottom:16px}
+.card>h2{font-size:23px;margin-bottom:10px}
 .note{font-size:14px;color:var(--soft)}
-.big{background:var(--sun);color:#2b1a12;border:0;border-radius:16px;padding:12px 20px;min-height:52px;font-weight:800;font-size:17px;width:100%}
+.big{background:var(--g);color:#fff;border:0;border-radius:16px;padding:12px 20px;min-height:54px;font-weight:800;font-size:17px;width:100%}
+.big.stop{background:var(--sun);color:#10291a}
 .ghost{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:44px;font-weight:700}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* jeûne */
-.ring{position:relative;width:min(280px,78vw);margin:4px auto 14px}
+.ring{position:relative;width:min(270px,76vw);margin:4px auto 12px}
 .ring svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
 .ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ring .h{font-family:Fredoka,sans-serif;font-size:clamp(40px,12vw,54px);font-weight:700;line-height:1}
 .ring .s{font-weight:700;color:var(--soft);margin-top:6px}
-.phase{background:var(--sunl);border-radius:18px;padding:14px 16px;margin:14px 0}
-.phase h3{font-size:20px;margin-bottom:4px}
-.phase p{margin:0}
-.tl{list-style:none;margin:6px 0 0;padding:0}
-.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.tl b{font-family:Fredoka,sans-serif;font-size:17px;color:var(--soft)}
-.tl li.on b,.tl li.past b{color:var(--leaf)}
-.tl li.on{background:var(--leafl);border-radius:12px;padding-inline:8px;margin-inline:-8px;border-color:transparent}
-.tl h4{font-size:17px}
-.tl p{margin:2px 0 0;font-size:15px}
-.edit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.live{text-align:center;margin:0 auto 16px;max-width:30em}
+.live h3{font-size:20px;color:var(--gd);margin-bottom:4px}
+.live p{margin:0}
+.live .pill{display:inline-block;background:var(--gl);color:var(--gd);font-weight:800;font-size:13px;border-radius:20px;padding:2px 10px;margin-bottom:6px}
+.edit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:14px}
 .edit input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px}
-.hist{display:grid;gap:6px;margin-top:8px}
+.hist{display:grid;gap:6px}
 .hist div{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:14px;font-weight:700}
 .bar{height:12px;border-radius:8px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;border-radius:8px;background:var(--leaf)}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--g)}
 .bar i.lo{background:var(--sun)}
 /* eau */
 .water{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 .water .v{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
 .glasses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.glasses span{width:22px;height:30px;border:2px solid #3a8fd0;border-top:0;border-radius:0 0 6px 6px;position:relative;overflow:hidden}
-.glasses span.f::after{content:"";position:absolute;inset:6px 0 0;background:#3a8fd0}
-.round{width:52px;height:52px;border-radius:50%;border:0;background:#3a8fd0;color:#fff;font-size:28px;font-weight:800}
+.glasses span{width:22px;height:30px;border:2px solid #2f8fd0;border-top:0;border-radius:0 0 6px 6px;position:relative;overflow:hidden}
+.glasses span.f::after{content:"";position:absolute;inset:6px 0 0;background:#2f8fd0}
+.round{width:52px;height:52px;border-radius:50%;border:0;background:#2f8fd0;color:#fff;font-size:28px;font-weight:800}
 .round.m{background:var(--track);color:var(--ink)}
-/* repas & besoins */
+/* repas */
 .meal{list-style:none;padding:0;margin:0}
 .meal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.meal .q{font-weight:800;color:var(--redd);text-align:right;white-space:nowrap}
+.meal .q{font-weight:800;color:var(--gd);text-align:right;white-space:nowrap}
 .meal .w{grid-column:1/-1;font-size:14px;color:var(--soft)}
 .step{font-family:Fredoka,sans-serif;font-size:15px;color:var(--soft);margin:16px 0 0;font-weight:600}
 .nut{display:grid;gap:10px}
-.nut div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.nut div{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:14px}
 .nut .bar{height:14px}
+/* besoins */
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
-.kpi div{background:var(--sunl);border-radius:16px;padding:12px 10px}
-.kpi b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(20px,6vw,28px);line-height:1.1}
+.kpi div{background:var(--gl);border-radius:16px;padding:12px 10px}
+.kpi b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(20px,6vw,28px);line-height:1.1;color:var(--gd)}
 .kpi span{font-size:14px;font-weight:700;color:var(--soft)}
 .prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.prof label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.prof label,.sel label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
 .prof input,.sel select{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px;width:100%}
 .sel{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px}
-.sel label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
-details{border-bottom:1px dashed var(--line)}
-summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto 22px;gap:10px;align-items:center;min-height:52px}
 summary::-webkit-details-marker{display:none}
 summary h3{font-size:19px}
-summary .t{font-weight:800;color:var(--redd);white-space:nowrap}
-details p{margin:0 0 8px}
-details ul{margin:0 0 12px;padding-left:20px}
+summary .t{font-weight:800;color:var(--gd);white-space:nowrap}
+summary::after{content:"";width:10px;height:10px;border-right:3px solid var(--soft);border-bottom:3px solid var(--soft);transform:rotate(45deg);justify-self:center;margin-top:-4px;transition:transform .15s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.role{margin:0 0 10px;color:var(--soft)}
+.foods{display:grid;gap:9px;margin-bottom:14px}
+.food{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:baseline}
+.food b{font-weight:800}
+.food em{font-style:normal;font-weight:800;color:var(--gd);white-space:nowrap}
+.food .bar{grid-column:1/-1;height:9px}
+.food .p{font-size:13px;color:var(--soft);font-weight:600}
+.tip{background:var(--gl);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 /* sunna */
 .sun h3{font-size:21px}
-.src{font-style:italic;margin:4px 0 8px;padding-left:12px;border-left:3px solid var(--sun)}
+.src{font-style:italic;margin:4px 0 8px;padding-left:12px;border-left:3px solid var(--lime)}
 .how{margin:0}
-.warn{margin-top:6px;font-size:14px;color:var(--redd);font-weight:700}
+.warn{margin-top:6px;font-size:14px;color:var(--warn);font-weight:700}
 .adab{margin:0;padding-left:20px}
 .adab li{margin-bottom:8px}
-.disc{font-size:14px;color:var(--soft);padding-top:8px}
-@media(max-width:420px){nav button{font-size:14px}.prof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prof label:first-child{grid-column:1/-1}.nut div{grid-template-columns:92px minmax(0,1fr) auto;font-size:14px}}
+.disc{font-size:14px;color:var(--soft);padding-top:4px}
+@media(max-width:420px){.prof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prof label:first-child{grid-column:1/-1}.nut div{grid-template-columns:88px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav id="nav">
-      <button data-tab="jeune" aria-pressed="true">Jeûne</button>
-      <button data-tab="repas" aria-pressed="false">Mon repas</button>
-      <button data-tab="besoins" aria-pressed="false">Besoins</button>
-      <button data-tab="sunna" aria-pressed="false">Sunna</button>
-    </nav>
-  </div>
-</header>
+<header><div class="wrap"><h1 id="ttl">Jeûne</h1></div></header>
 
 <main class="wrap">
 
@@ -125,11 +123,11 @@ details ul{margin:0 0 12px;padding-left:20px}
 <section id="jeune">
   <div class="card">
     <div class="ring">
-      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--leaf)" stroke-width="16" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
       <div class="c"><div class="h" id="hh">0 h 00</div><div class="s" id="hs">de jeûne</div></div>
     </div>
+    <div class="live" id="live" aria-live="polite"></div>
     <button class="big" id="main">J’ai fini mon repas</button>
-    <div class="phase" id="phase"></div>
     <div class="edit"><span class="note">Oublié d’appuyer ? J’ai fini de manger à</span><input type="time" id="tfix" aria-label="Heure de fin du repas"><button class="ghost" id="fix">Corriger</button></div>
   </div>
 
@@ -141,13 +139,7 @@ details ul{margin:0 0 12px;padding-left:20px}
       <button class="round" id="wp" aria-label="Ajouter un verre">+</button>
     </div>
     <div class="glasses" id="gl" aria-hidden="true"></div>
-    <p class="note">Un appui = un verre de 25 cl. Pendant le jeûne, l’eau est permise : bois régulièrement, pas tout au repas.</p>
-  </div>
-
-  <div class="card">
-    <h2>Ce qui se passe dans ton corps</h2>
-    <ul class="tl" id="tl"></ul>
-    <p class="note">Ces étapes sont des moyennes : elles varient selon la personne et le repas précédent. La plupart des bienfaits du OMAD viennent surtout de manger moins et mieux.</p>
+    <p class="note">Un appui = un verre de 25 cl. L’eau est permise pendant le jeûne : bois régulièrement dans la journée.</p>
   </div>
 
   <div class="card">
@@ -160,13 +152,13 @@ details ul{margin:0 0 12px;padding-left:20px}
 <section id="repas" hidden>
   <div class="card">
     <h2>Ton repas unique idéal</h2>
-    <p class="note">À manger dans l’ordre, sur environ 1 heure, en mâchant bien. Quantités pour toi, 1,80 m et 94 kg.</p>
+    <p class="note">Dans l’ordre, sur environ 1 heure, en mâchant bien. Quantités pour toi.</p>
     <div id="meal"></div>
   </div>
   <div class="card">
-    <h2>Ce que ce repas t’apporte</h2>
+    <h2>Ce qu’il t’apporte</h2>
     <div class="nut" id="nut"></div>
-    <p class="note">Comparé à tes besoins (onglet Besoins). Valeurs approximatives, d’après les tables de composition des aliments.</p>
+    <p class="note">Comparé à tes besoins. Valeurs approximatives, d’après les tables de composition des aliments.</p>
   </div>
   <div class="card">
     <h2>Pour varier</h2>
@@ -176,6 +168,11 @@ details ul{margin:0 0 12px;padding-left:20px}
 
 <!-- BESOINS -->
 <section id="besoins" hidden>
+  <div class="card">
+    <h2>Par jour, il te faut</h2>
+    <p class="note">Touche un besoin pour voir les aliments qui en contiennent le plus, avec la quantité.</p>
+    <div id="mic"></div>
+  </div>
   <div class="card">
     <h2>Mon profil</h2>
     <div class="prof">
@@ -190,12 +187,7 @@ details ul{margin:0 0 12px;padding-left:20px}
     <div class="kpi" id="kpi"></div>
     <p class="note" id="imc"></p>
   </div>
-  <div class="card">
-    <h2>Par jour, il te faut</h2>
-    <p class="note">Touche une ligne pour voir à quoi ça sert et où le trouver.</p>
-    <div id="mic"></div>
-  </div>
-  <p class="disc">Repères pour un homme de 19 à 50 ans (ANSES, EFSA et NIH). Ce sont des informations générales, pas un avis médical : avant de jeûner longtemps, surtout avec un traitement (diabète, tension), parles-en à ton médecin. Une prise de sang par an (vitamine D, fer, cholestérol, glycémie) permet de vérifier que tout va bien.</p>
+  <p class="disc">Repères pour un homme de 19 à 50 ans (ANSES, EFSA et NIH), valeurs des aliments approximatives. Informations générales, pas un avis médical : avant de jeûner tous les jours, surtout avec un traitement, parles-en à ton médecin. Une prise de sang par an (vitamine D, fer, cholestérol, glycémie) permet de vérifier que tout va bien.</p>
 </section>
 
 <!-- SUNNA -->
@@ -209,6 +201,13 @@ details ul{margin:0 0 12px;padding-left:20px}
 
 </main>
 
+<nav id="nav" aria-label="Onglets">
+  <button data-tab="jeune" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Jeûne</button>
+  <button data-tab="repas" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3.5"/><path d="M2 4v6M4 4v16M2 10h2M22 4c-2 2-2 6 0 8v8"/></svg>Mon repas</button>
+  <button data-tab="besoins" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M7 12h3l1.5-3 2 6 1.5-3h2"/></svg>Besoins</button>
+  <button data-tab="sunna" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 6 4 6 9s-2 9-6 9-6-4-6-9 2-9 6-9z"/><path d="M12 3c0 3 1 4 3 5M12 7v13"/></svg>Sunna</button>
+</nav>
+
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -219,32 +218,29 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const fr=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
 const GOAL=23;
 
-/* ---------- JEÛNE ---------- */
+/* ---------- JEÛNE : ce qui se passe, en direct ---------- */
 const PH=[
-[0,4,'Digestion','Le sucre et l’insuline montent dans le sang, puis redescendent. Le corps range l’énergie du repas.'],
-[4,8,'Retour au calme','L’insuline est basse. Le foie libère son sucre stocké (le glycogène) pour nourrir le corps.'],
-[8,12,'Les graisses entrent en jeu','Les réserves de sucre du foie baissent : le corps puise de plus en plus dans les graisses.'],
-[12,16,'La bascule','Les graisses deviennent le carburant principal. Le foie fabrique des cétones, une énergie que le cerveau utilise très bien.'],
-[16,18,'Brûle-graisses','Les cétones augmentent. Les études sur le jeûne montrent souvent une meilleure sensibilité à l’insuline.'],
-[18,23,'Nettoyage et protection','L’hormone de croissance monte, ce qui aide à garder les muscles. Le recyclage des cellules (autophagie) est bien démontré chez l’animal ; chez l’humain, il reste mal mesuré.'],
-[23,99,'C’est l’heure de manger','Objectif atteint. Romps ton jeûne avec des dattes et de l’eau, comme le Prophète ﷺ. Au-delà, pas de bienfait prouvé en plus : mange.']
+[0,4,'Digestion','Le sucre et l’insuline montent dans le sang, puis redescendent. Ton corps range l’énergie du repas.'],
+[4,8,'Retour au calme','L’insuline est basse. Ton foie libère son sucre stocké (le glycogène) pour nourrir le corps.'],
+[8,12,'Les graisses entrent en jeu','Les réserves de sucre du foie baissent : ton corps puise de plus en plus dans les graisses.'],
+[12,16,'La bascule','Les graisses deviennent ton carburant principal. Le foie fabrique des cétones, une énergie que le cerveau utilise très bien.'],
+[16,18,'Brûle-graisses','Les cétones augmentent. Le jeûne améliore souvent la sensibilité à l’insuline.'],
+[18,23,'Nettoyage et protection','L’hormone de croissance monte, ce qui aide à garder tes muscles. Le recyclage des cellules (autophagie) est en marche, surtout prouvé chez l’animal.'],
+[23,99,'C’est l’heure de manger','Objectif atteint ! Romps ton jeûne avec des dattes et de l’eau, comme le Prophète ﷺ.']
 ];
 let F=load('mf-fast',{st:'mange',t:null});
 let H=load('mf-hist',[]);
-const tl=$('#tl');
-tl.innerHTML=PH.map((p,i)=>`<li data-p="${i}"><b>${p[1]>90?p[0]+' h +':p[0]+'–'+p[1]+' h'}</b><div><h4>${p[2]}</h4><p>${p[3]}</p></div></li>`).join('');
 const hm=ms=>{const m=Math.max(0,Math.floor(ms/60000));return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 function drawFast(){
-  const fasting=F.st==='jeune'&&F.t;
-  const ms=fasting?Date.now()-F.t:0,h=ms/3600000;
+  const on=F.st==='jeune'&&F.t;
+  const ms=on?Date.now()-F.t:0,h=ms/3600000;
   $('#hh').textContent=hm(ms);
-  $('#hs').textContent=fasting?(h<GOAL?'repas dans '+hm(GOAL*3600000-ms):'objectif atteint'):'repas en cours';
+  $('#hs').textContent=on?(h<GOAL?'repas dans '+hm(GOAL*3600000-ms):'objectif atteint'):'repas en cours';
   $('#arc').style.strokeDashoffset=553*(1-Math.min(1,h/GOAL));
-  $('#arc').style.stroke=h>=GOAL?'var(--sun)':'var(--leaf)';
-  $('#main').textContent=fasting?'Je romps mon jeûne':'J’ai fini mon repas';
-  const i=fasting?PH.findIndex(p=>h>=p[0]&&h<p[1]):-1;
-  $('#phase').innerHTML=fasting?`<h3>${PH[i][2]}</h3><p>${PH[i][3]}</p>`:`<h3>Bon appétit !</h3><p>Commence par 3 dattes et un verre d’eau, puis suis l’ordre de l’onglet « Mon repas ». Quand tu as fini, appuie sur le bouton : le compteur démarre.</p>`;
-  tl.querySelectorAll('li').forEach((li,k)=>{li.className=k===i?'on':k<i?'past':''});
+  $('#arc').style.stroke=h>=GOAL?'var(--sun)':'var(--g)';
+  const b=$('#main');b.textContent=on?'Je romps mon jeûne':'J’ai fini mon repas';b.classList.toggle('stop',!!on);
+  if(on){const p=PH.find(x=>h>=x[0]&&h<x[1]);$('#live').innerHTML=`<span class="pill">${p[1]>90?'Plus de '+p[0]+' h':'De '+p[0]+' à '+p[1]+' h'}</span><h3>${p[2]}</h3><p>${p[3]}</p>`}
+  else $('#live').innerHTML='<h3>Bon appétit !</h3><p>Commence par 3 dattes et un verre d’eau. Quand tu as fini de manger, appuie sur le bouton : le compteur démarre.</p>';
   const last=H.slice(-7);
   $('#hist').innerHTML=last.length?last.map(x=>{const d=new Date(x.e);return`<div><span>${d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})}</span><span class="bar"><i class="${x.h<GOAL-1?'lo':''}" style="width:${Math.min(100,x.h/24*100)}%"></i></span><span>${fr(x.h,1)} h</span></div>`}).join('')
     :'<p class="note">Tes jeûnes terminés apparaîtront ici.</p>';
@@ -262,9 +258,17 @@ $('#fix').addEventListener('click',()=>{
 const tick=setInterval(drawFast,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){drawFast();drawWater()}});
 
+/* ---------- PROFIL ---------- */
+let P={age:33,tai:180,poi:94,act:1.375,obj:'perdre',...load('mf-prof',{})};
+const wGoal=()=>P.act>=1.55?12:10;
+const need=()=>{
+  const bmr=10*P.poi+6.25*P.tai-5*P.age+5,tdee=bmr*P.act;
+  const kcal=P.obj==='perdre'?Math.max(Math.round(bmr*1.05),tdee-500):tdee;
+  return{kcal:Math.round(kcal/50)*50,tdee:Math.round(tdee/50)*50,prot:Math.round(P.poi*1.4/5)*5,eau:wGoal()*0.25,imc:P.poi/((P.tai/100)**2)};
+};
+
 /* ---------- EAU ---------- */
 let W=load('mf-eau',{d:today(),n:0});
-const wGoal=()=>P.act>=1.55?12:10;
 function drawWater(){
   if(W.d!==today())W={d:today(),n:0};
   const g=wGoal();
@@ -275,64 +279,40 @@ function drawWater(){
 $('#wp').addEventListener('click',()=>{if(W.d!==today())W={d:today(),n:0};W.n++;save('mf-eau',W);drawWater()});
 $('#wm').addEventListener('click',()=>{if(W.d!==today())W={d:today(),n:0};W.n=Math.max(0,W.n-1);save('mf-eau',W);drawWater()});
 
-/* ---------- PROFIL & BESOINS ---------- */
-let P={age:33,tai:180,poi:94,act:1.375,obj:'perdre',...load('mf-prof',{})};
-const need=()=>{
-  const bmr=10*P.poi+6.25*P.tai-5*P.age+5,tdee=bmr*P.act;
-  const kcal=P.obj==='perdre'?Math.max(Math.round(bmr*1.05),tdee-500):tdee;
-  return{kcal:Math.round(kcal/50)*50,tdee:Math.round(tdee/50)*50,prot:Math.round(P.poi*1.4/5)*5,eau:wGoal()*0.25,imc:P.poi/((P.tai/100)**2)};
-};
-/* nutriments : [clé, nom, besoin, unité, rôle, [aliments et quantités]] */
+/* ---------- BESOINS : meilleurs aliments (valeurs approximatives, tables CIQUAL et USDA) ----------
+   [clé, nom, besoin, unité, rôle, [[aliment, portion, quantité apportée], …], astuce] */
 const MIC=[
-['fib','Fibres',30,'g','Transit, satiété (essentiel en OMAD pour tenir 23 h), cholestérol et sucre dans le sang.',['Lentilles ou pois chiches cuits, 200 g : 15 g','Pain complet ou pain d’orge, 100 g : 7 g','Légumes cuits, 300 g : 8 g','3 dattes medjool : 5 g','1 c. à soupe de graines de lin : 3 g']],
-['ca','Calcium',1000,'mg','Os et dents, muscles, cœur.',['Lait, 25 cl : 300 mg','Fromage à pâte dure, 30 g : 220 mg','Yaourt nature : 150 mg','Sardines en boîte avec arêtes, 100 g : 380 mg','4 figues sèches : 130 mg','Amandes, 30 g : 80 mg']],
-['mg','Magnésium',420,'mg','Énergie, muscles, nerfs, sommeil, moins de crampes.',['Amandes, 30 g : 80 mg','Épinards cuits, 100 g : 85 mg','Pain complet ou d’orge, 100 g : 75 mg','Lentilles cuites, 200 g : 70 mg','Chocolat noir 70 %, 20 g : 45 mg','3 dattes medjool : 40 mg']],
-['k','Potassium',3500,'mg','Tension artérielle, cœur, muscles.',['Pommes de terre cuites, 200 g : 650 mg','Lentilles cuites, 200 g : 740 mg','3 dattes medjool : 500 mg','1 banane : 420 mg','½ avocat : 480 mg']],
-['fe','Fer',11,'mg','Transport de l’oxygène, énergie, concentration.',['Lentilles cuites, 200 g : 6,5 mg','Pois chiches cuits, 200 g : 6 mg','Bœuf cuit, 150 g : 4 mg','Épinards cuits, 100 g : 3,5 mg','Astuce : du citron, de l’orange ou du poivron au repas aident à l’absorber. Le thé gêne : bois-le 1 h après.']],
-['zn','Zinc',11,'mg','Immunité, cicatrisation, testostérone, peau.',['Bœuf cuit, 150 g : 8 mg','Graines de courge, 30 g : 2 mg','Pois chiches cuits, 200 g : 2,5 mg','2 œufs : 1,3 mg','Fromage, 30 g : 1,2 mg']],
-['b12','Vitamine B12',4,'µg','Nerfs, globules rouges, énergie.',['Bœuf cuit, 150 g : 3,5 µg','Sardines, 100 g : 8 µg','Lait, 25 cl : 1 µg','2 œufs : 1 µg']],
-['d','Vitamine D',15,'µg','Os, muscles, immunité. Souvent trop basse, même au soleil.',['Soleil : 15 à 20 min sur les bras et le visage, vers midi','Sardines, 100 g : 5 µg','2 œufs : 2 µg','À vérifier par une prise de sang : un complément est parfois utile']],
-['c','Vitamine C',110,'mg','Immunité, aide à absorber le fer, peau.',['½ poivron rouge cru : 75 mg','1 orange : 70 mg','2 clémentines : 50 mg','Jus d’un demi-citron : 20 mg']],
-['o3','Oméga-3',250,'mg','Cœur, cerveau, inflammation.',['Sardines en boîte, 2 fois par semaine : environ 1 g par boîte (arêtes molles, elles se mangent)','Noix, 30 g : 2,5 g de la forme végétale','Graines de lin moulues, 1 c. à soupe : 1,6 g de la forme végétale','Huile de colza pour la salade']],
-['sel','Sel',5,'g max','À limiter : un excès fait monter la tension.',['Le pain, les olives, le fromage, les cubes de bouillon et les conserves en contiennent beaucoup','Goûte avant de saler, remplace par cumin, citron, herbes']]
+['prot','Protéines',0,'g','Garder et construire tes muscles pendant que tu perds du poids, rester rassasié.',
+ [['Blanc de poulet cuit','200 g',62],['Bœuf ou kefta cuits','150 g',40],['Thon en boîte au naturel','1 boîte, 100 g',25],['Lentilles cuites','200 g',18],['Pois chiches cuits','200 g',17],['Yaourt à la grecque','150 g',15],['2 œufs','',13],['Lait ou lben','25 cl',8]]],
+['fib','Fibres',30,'g','Transit, satiété (essentiel pour tenir 23 h), cholestérol et sucre dans le sang.',
+ [['Lentilles cuites','200 g',16],['Pois chiches cuits','200 g',15],['Haricots blancs cuits','200 g',13],['Figues sèches','4 figues',8],['Pain d’orge ou complet','100 g',7],['Artichaut cuit','1',7],['Dattes medjool','3 dattes',5],['Flocons d’avoine','50 g',5]]],
+['ca','Calcium',1000,'mg','Os et dents, muscles, cœur.',
+ [['Sardines en boîte, avec les arêtes','100 g',380],['Lait','25 cl',300],['Lben','25 cl',290],['Fromage à pâte dure','30 g',230],['Yaourt nature','1 pot',150],['Figues sèches','4 figues',130],['Graines de sésame','1 c. à soupe',100],['Amandes','30 g',80]],
+ 'Les sardines en boîte ont des arêtes toutes molles : elles se mangent et donnent beaucoup de calcium.'],
+['mg','Magnésium',420,'mg','Énergie, muscles, nerfs, sommeil, moins de crampes.',
+ [['Graines de courge','30 g',170],['Haricots blancs cuits','200 g',125],['Épinards cuits','100 g',85],['Amandes','30 g',80],['Pain d’orge ou complet','100 g',75],['Lentilles cuites','200 g',70],['Chocolat noir 70 %','20 g',45],['Dattes medjool','3 dattes',40]]],
+['k','Potassium',3500,'mg','Tension artérielle, cœur, muscles.',
+ [['Haricots blancs cuits','200 g',1100],['Pommes de terre au four avec la peau','200 g',1050],['Lentilles cuites','200 g',740],['Tomates','2 tomates',590],['Dattes medjool','3 dattes',500],['Avocat','½ avocat',480],['Épinards cuits','100 g',470],['Banane','1',420]]],
+['fe','Fer',11,'mg','Transport de l’oxygène, énergie, concentration.',
+ [['Haricots blancs cuits','200 g',7.4],['Lentilles cuites','200 g',6.6],['Foie de bœuf ou de veau cuit','100 g',6.5],['Pois chiches cuits','200 g',5.8],['Bœuf cuit','150 g',4],['Épinards cuits','100 g',3.6],['Graines de courge','30 g',2.6]],
+ 'Mange-les avec du citron, une orange ou du poivron : la vitamine C aide à absorber le fer. Le thé le bloque : bois-le 1 h après le repas.'],
+['zn','Zinc',11,'mg','Immunité, cicatrisation, testostérone, peau.',
+ [['Bœuf cuit','150 g',9],['Foie de bœuf ou de veau cuit','100 g',5],['Cuisse de poulet cuite','150 g',3.6],['Pois chiches cuits','200 g',3],['Lentilles cuites','200 g',2.5],['Graines de courge','30 g',2.3],['2 œufs','',1.3],['Fromage','30 g',1.2]]],
+['b12','Vitamine B12',4,'µg','Nerfs, globules rouges, énergie.',
+ [['Foie de bœuf ou de veau cuit','100 g',70],['Sardines en boîte','100 g',9],['Bœuf cuit','150 g',3.8],['Thon en boîte','100 g',2.5],['Lait','25 cl',1.1],['2 œufs','',1.1]],
+ 'Une seule portion de foie couvre tes besoins pour plusieurs semaines : une fois de temps en temps suffit.'],
+['d','Vitamine D',15,'µg','Os, muscles, immunité. Souvent trop basse, même au soleil.',
+ [['Sardines en boîte','100 g',4.8],['Lait enrichi en vitamine D','25 cl',2.5],['2 œufs','',2],['Thon en boîte','100 g',1.7]],
+ 'La meilleure source, c’est le soleil : 15 à 20 minutes sur les bras et le visage, vers midi. Fais vérifier ton taux par une prise de sang : un complément est souvent utile.'],
+['c','Vitamine C',110,'mg','Immunité, absorption du fer, peau, récupération.',
+ [['Brocoli cuit','150 g',95],['Fraises','150 g',90],['Orange','1',80],['Poivron rouge cru','½ poivron',75],['Clémentines','2',70],['Kiwi','1',70],['Chou-fleur cuit','150 g',65]]],
+['o3','Oméga-3',250,'mg','Cœur, cerveau, inflammation.',
+ [['Sardines en boîte','100 g',1000],['Thon en boîte','100 g',230],['2 œufs','',50]],
+ 'Sans poisson, mange chaque jour 30 g de noix ou 1 c. à soupe de graines de lin moulues. Elles apportent une forme végétale d’oméga-3, que le corps transforme un peu.'],
+['sel','Sel',5,'g max','À limiter : un excès fait monter la tension.',
+ [['Cube de bouillon','1 cube',2.5],['Olives','10 olives',1.5],['Pain blanc','100 g',1.3],['Charcuterie de dinde','50 g',1],['Thon en boîte','100 g',0.9],['Fromage','30 g',0.5]],
+ 'Goûte avant de saler, et remplace par le cumin, le citron, l’ail et les herbes.']
 ];
-
-/* ---------- REPAS IDÉAL ---------- */
-/* [étape, aliment, quantité, pourquoi, kcal, prot, fib, ca, mg, k, fe] — valeurs approximatives */
-const MEAL=[
-['Pour rompre le jeûne','3 dattes et un grand verre d’eau','3 + 25 cl','Sucre naturel qui remonte doucement l’énergie, potassium. Sunna.',200,1.3,4.8,46,39,500,0.6],
-['Pour ouvrir l’appétit','Salade crue : tomate, concombre, carotte, poivron','200 g','Vitamine C, fibres, beaucoup de volume pour peu de calories.',45,2,3.5,40,30,520,0.9],
-['','Huile d’olive, vinaigre, 1 c. à café de nigelle sur la salade','1 c. à soupe','Bonnes graisses, aide à absorber les vitamines. Trois aliments de la Sunna.',130,0.5,0,30,10,10,0.3],
-['Le plat','Poulet, dinde ou bœuf maigre (poids cuit)','200 g','La grosse part de tes protéines : garder tes muscles pendant que tu perds du poids.',330,62,0,30,58,500,2],
-['','2 œufs','2','Protéines complètes, vitamine B12, choline.',145,12.6,0,56,12,140,1.8],
-['','Lentilles ou pois chiches cuits','200 g','Fibres, fer, magnésium : ils te calent jusqu’au lendemain.',230,18,15.6,38,72,740,6.6],
-['','Légumes cuits : courgette, carotte, épinards, courge','300 g','Magnésium, potassium, calcium, fibres.',80,5,8,180,115,960,4.4],
-['','Pain d’orge ou pain complet','100 g','Énergie lente, fibres, magnésium. Le pain d’orge était le pain du Prophète ﷺ.',250,9,7,50,75,250,2.5],
-['','Fromage à pâte dure','30 g','Calcium, protéines.',105,7.5,0,220,9,35,0.1],
-['','Huile d’olive pour la cuisson','1 c. à soupe','',120,0,0,0,0,0,0],
-['Le dessert','Talbina : orge, lait, miel','1 bol','Calcium, protéines, apaisante. Recette dans l’onglet Sunna.',210,10,2,300,47,380,0.6],
-['','Yaourt nature','1','Calcium, bon pour la digestion.',75,4.4,0,150,15,195,0],
-['','1 fruit de saison (orange, clémentine, grenade…)','1','Vitamine C, fibres.',70,1.4,3.6,60,15,270,0.1],
-['','Amandes ou noix','30 g','Magnésium, bonnes graisses, oméga-3 (noix).',175,6.4,3.8,80,81,220,1.1]
-];
-const SWAP=[
-['Poulet','Kefta ou bœuf haché 5 %, 200 g cuit · dinde · 1 boîte de thon + 2 œufs'],
-['Lentilles','Pois chiches, haricots blancs, fèves, 200 g cuits · bissara (soupe de fèves)'],
-['Pain','Riz complet ou boulgour, 150 g cuits · 2 pommes de terre avec la peau'],
-['Légumes','Ceux du marché : courge (aimée du Prophète ﷺ), chou-fleur, épinards, haricots verts'],
-['Talbina','Lben ou raïb, 25 cl · lait chaud à la cannelle et au miel'],
-['Poisson ?','Sardines en boîte 2 fois par semaine : les arêtes sont molles et se mangent, c’est du calcium']
-];
-function drawMeal(){
-  let cur='';
-  $('#meal').innerHTML=MEAL.map(m=>{const head=m[0]&&m[0]!==cur?(cur=m[0],`</ul><p class="step">${m[0]}</p><ul class="meal">`):'';
-    return head+`<li><span>${esc(m[1])}</span><span class="q">${esc(m[2])}</span>${m[3]?`<span class="w">${esc(m[3])}</span>`:''}</li>`}).join('').replace(/^<\/ul>/,'')+'</ul>';
-  const s=i=>MEAL.reduce((a,m)=>a+m[i],0),n=need();
-  const rows=[['Calories',s(4),n.kcal,'kcal'],['Protéines',s(5),n.prot,'g'],['Fibres',s(6),30,'g'],['Calcium',s(7),1000,'mg'],['Magnésium',s(8),420,'mg'],['Potassium',s(9),3500,'mg'],['Fer',s(10),11,'mg']];
-  $('#nut').innerHTML=rows.map(([l,v,t,u])=>{const p=v/t*100;return`<div><span>${l}</span><span class="bar"><i class="${p<90?'lo':''}" style="width:${Math.min(100,p)}%"></i></span><span>${fr(Math.round(v))} / ${fr(t)} ${u}</span></div>`}).join('');
-  $('#swap').innerHTML=SWAP.map(([a,b])=>`<li><span><b>${a}</b> : ${b}</span></li>`).join('');
-}
-
 function drawNeeds(){
   for(const k of['age','tai','poi'])$('#'+k).value=P[k];
   $('#act').value=String(P.act);$('#obj').value=P.obj;
@@ -340,36 +320,77 @@ function drawNeeds(){
   $('#kpi').innerHTML=[[fr(n.kcal),'kcal par jour'],[n.prot+' g','de protéines'],[fr(n.eau,1)+' L','d’eau à boire']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   const lo=Math.round(18.5*(P.tai/100)**2),hi=Math.round(25*(P.tai/100)**2);
   $('#imc').textContent=`IMC ${fr(n.imc,1)}. Zone conseillée pour ta taille : ${lo} à ${hi} kg. `+(P.obj==='perdre'?`Avec environ 500 kcal de moins que tes dépenses (${fr(n.tdee)} kcal), tu perds environ 0,5 kg par semaine, sans perdre de muscle grâce aux protéines.`:`Tes dépenses sont d’environ ${fr(n.tdee)} kcal par jour.`)+' Ajoute 0,5 à 1 L d’eau s’il fait chaud ou si tu fais du sport.';
-  const mt={fib:'30 g et plus',sel:'moins de 5 g'};
-  $('#mic').innerHTML=MIC.map(m=>`<details><summary><h3>${m[1]}</h3><span class="t">${mt[m[0]]||fr(m[2])+' '+m[3]}</span></summary><p>${m[4]}</p><ul>${m[5].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+  const open=[...document.querySelectorAll('#mic details[open]')].map(d=>d.dataset.k);
+  $('#mic').innerHTML=MIC.map(m=>{
+    const goal=m[0]==='prot'?n.prot:m[2];
+    const t=m[0]==='fib'?'30 g et plus':m[0]==='sel'?'moins de 5 g':fr(goal)+' '+m[3];
+    const foods=m[5].map(([a,p,v])=>`<div class="food"><b>${a}${p?` <span class="p">· ${p}</span>`:''}</b><em>${fr(v,v<10&&v%1?1:0)} ${m[3].replace(' max','')}</em><span class="bar"><i class="${m[0]==='sel'?'lo':''}" style="width:${Math.min(100,v/goal*100)}%"></i></span></div>`).join('');
+    return`<details data-k="${m[0]}"${open.includes(m[0])?' open':''}><summary><h3>${m[1]}</h3><span class="t">${t}</span></summary><p class="role">${m[4]}</p><div class="foods">${foods}</div>${m[6]?`<p class="tip">${m[6]}</p>`:''}</details>`}).join('');
 }
 ['age','tai','poi'].forEach(k=>$('#'+k).addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0){P[k]=v;save('mf-prof',P);drawNeeds();drawMeal()}}));
 $('#act').addEventListener('change',e=>{P.act=parseFloat(e.target.value);save('mf-prof',P);drawNeeds();drawMeal();drawWater()});
 $('#obj').addEventListener('change',e=>{P.obj=e.target.value;save('mf-prof',P);drawNeeds();drawMeal()});
 
+/* ---------- REPAS IDÉAL ---------- */
+/* [étape, aliment, quantité, pourquoi, kcal, prot, fib, ca, mg, k, fe] — valeurs approximatives */
+const MEAL=[
+['Pour rompre le jeûne','3 dattes et un grand verre d’eau','3 + 25 cl','Sucre naturel qui remonte doucement l’énergie, potassium. Sunna.',200,1.3,4.8,46,39,500,0.6],
+['Pour commencer','Crudités : tomate, concombre, carotte, poivron','200 g','Vitamine C, fibres, beaucoup de volume pour peu de calories.',45,2,3.5,40,30,520,0.9],
+['','Huile d’olive, vinaigre et 1 c. à café de nigelle','1 c. à soupe','Bonnes graisses. Trois aliments de la Sunna.',130,0.5,0,30,10,10,0.3],
+['Le plat','Poulet, dinde ou bœuf maigre (poids cuit)','200 g','La grosse part de tes protéines.',330,62,0,30,58,500,2],
+['','Œufs','2','Protéines complètes, vitamine B12.',145,12.6,0,56,12,140,1.8],
+['','Lentilles ou pois chiches cuits','200 g','Fibres, fer, magnésium : ils te calent jusqu’au lendemain.',230,18,15.6,38,72,740,6.6],
+['','Légumes cuits','300 g','Magnésium, potassium, calcium, fibres.',80,5,8,180,115,960,4.4],
+['','Pain d’orge ou pain complet','100 g','Énergie lente, fibres. Le pain d’orge était le pain du Prophète ﷺ.',250,9,7,50,75,250,2.5],
+['','Fromage à pâte dure','30 g','Calcium, protéines.',105,7.5,0,220,9,35,0.1],
+['','Huile d’olive pour la cuisson','1 c. à soupe','',120,0,0,0,0,0,0],
+['Pour finir','Talbina (orge, lait, miel)','1 bol','Calcium, protéines, apaisante.',210,10,2,300,47,380,0.6],
+['','Yaourt nature','1','Calcium, digestion.',75,4.4,0,150,15,195,0],
+['','Fruit de saison','1','Vitamine C, fibres.',70,1.4,3.6,60,15,270,0.1],
+['','Amandes ou noix','30 g','Magnésium, bonnes graisses.',175,6.4,3.8,80,81,220,1.1]
+];
+const SWAP=[
+['Poulet','kefta ou bœuf haché 5 %, dinde, thon en boîte + 2 œufs'],
+['Lentilles','pois chiches, haricots blancs, fèves'],
+['Pain','riz complet ou boulgour (150 g cuits), 2 pommes de terre avec la peau'],
+['Talbina','lben ou raïb, 25 cl'],
+['Poisson','sardines en boîte 2 fois par semaine : arêtes molles, qui se mangent']
+];
+function drawMeal(){
+  let cur='',out='';
+  for(const m of MEAL){if(m[0]&&m[0]!==cur){out+=(cur?'</ul>':'')+`<p class="step">${m[0]}</p><ul class="meal">`;cur=m[0]}
+    out+=`<li><span>${esc(m[1])}</span><span class="q">${esc(m[2])}</span>${m[3]?`<span class="w">${esc(m[3])}</span>`:''}</li>`}
+  $('#meal').innerHTML=out+'</ul>';
+  const s=i=>MEAL.reduce((a,m)=>a+m[i],0),n=need();
+  const rows=[['Calories',s(4),n.kcal,'kcal'],['Protéines',s(5),n.prot,'g'],['Fibres',s(6),30,'g'],['Calcium',s(7),1000,'mg'],['Magnésium',s(8),420,'mg'],['Potassium',s(9),3500,'mg'],['Fer',s(10),11,'mg']];
+  $('#nut').innerHTML=rows.map(([l,v,t,u])=>{const p=v/t*100;return`<div><span>${l}</span><span class="bar"><i class="${p<90?'lo':''}" style="width:${Math.min(100,p)}%"></i></span><span>${fr(Math.round(v))} / ${fr(t)} ${u}</span></div>`}).join('');
+  $('#swap').innerHTML=SWAP.map(([a,b])=>`<li><span><b>${a}</b> : ${b}</span></li>`).join('');
+}
+
 /* ---------- SUNNA ---------- */
 const SUN=[
 ['Dattes','« Celui qui rompt le jeûne, qu’il le fasse avec des dattes ; s’il n’en trouve pas, avec de l’eau. » (Abou Dawoud, Tirmidhi). « Celui qui mange chaque matin sept dattes ajwa… » (Boukhari, Mouslim)','3 à 7 par jour, pour rompre ton jeûne. Riches en potassium, magnésium, fibres.','Sucrées : 3 suffisent si tu veux perdre du poids.'],
-['Nigelle (habba sawda)','« Dans la graine noire, il y a une guérison pour toute maladie, sauf la mort. » (Boukhari, Mouslim)','1 c. à café de graines par jour, sur la salade, le pain, le yaourt ou avec du miel. Tu peux les écraser pour libérer le goût.','Prudence si tu prends un traitement pour le sang, le diabète ou la tension : demande à ton médecin.'],
-['Talbina','Aïcha (qu’Allah l’agrée) la recommandait : « Elle repose le cœur du malade et enlève une partie de la tristesse. » (Boukhari, Mouslim)','Recette : 2 c. à soupe de farine d’orge complète, 25 cl de lait (ou d’eau), à feu doux 10 min en remuant. Ajoute 1 c. à café de miel, et si tu veux des dattes hachées ou de la cannelle.','Riche en fibres qui font baisser le cholestérol. Parfaite en dessert de ton repas.'],
+['Nigelle (habba sawda)','« Dans la graine noire, il y a une guérison pour toute maladie, sauf la mort. » (Boukhari, Mouslim)','1 c. à café de graines par jour, sur la salade, le pain, le yaourt ou avec du miel.','Prudence si tu prends un traitement pour le sang, le diabète ou la tension : demande à ton médecin.'],
+['Talbina','Aïcha (qu’Allah l’agrée) la recommandait : « Elle repose le cœur du malade et enlève une partie de la tristesse. » (Boukhari, Mouslim)','Une bouillie d’orge au lait et au miel, en fin de repas. Riche en fibres qui font baisser le cholestérol.',''],
 ['Miel','« … une boisson aux couleurs variées, dans laquelle il y a une guérison pour les gens. » (Coran, sourate 16, verset 69)','1 c. à café par jour, dans la talbina, le yaourt ou l’eau tiède.','C’est du sucre : pas plus d’1 à 2 c. à café si tu veux perdre du poids.'],
-['Huile d’olive','« Mangez de l’huile et enduisez-vous-en, car elle provient d’un arbre béni. » (Tirmidhi, Ibn Maja)','2 à 3 c. à soupe par jour, crue sur la salade et pour la cuisson.','Bonnes graisses, mais caloriques : mesure à la cuillère.'],
-['Vinaigre','« Quel excellent condiment que le vinaigre ! » (Mouslim)','Sur la salade, en début de repas. Il aide à limiter la montée du sucre après le repas.',''],
+['Huile d’olive','« Mangez de l’huile et enduisez-vous-en, car elle provient d’un arbre béni. » (Tirmidhi, Ibn Maja)','2 à 3 c. à soupe par jour, crue sur les crudités et pour la cuisson.','Bonnes graisses, mais caloriques : mesure à la cuillère.'],
+['Vinaigre','« Quel excellent condiment que le vinaigre ! » (Mouslim)','Sur les crudités, en début de repas. Il aide à limiter la montée du sucre après le repas.',''],
 ['Lait et lben','Le Prophète ﷺ a choisi le lait lors du voyage nocturne (Boukhari). « …un lait pur, délicieux pour les buveurs. » (Coran, 16:66)','25 cl de lait ou de lben par jour : calcium et protéines.',''],
 ['Orge','Le pain d’orge était le pain de la famille du Prophète ﷺ (Boukhari).','Le khobz d’orge marocain remplace le pain blanc : plus de fibres et de magnésium.',''],
-['Courge (citrouille)','Anas a vu le Prophète ﷺ chercher les morceaux de courge dans le plat, et il l’a aimée depuis (Boukhari, Mouslim).','Dans un tajine, une soupe ou rôtie au four. De saison en hiver au Maroc.',''],
+['Courge (citrouille)','Anas a vu le Prophète ﷺ chercher les morceaux de courge dans le plat, et il l’a aimée depuis (Boukhari, Mouslim).','De saison en hiver au Maroc : riche en fibres et en vitamine A.',''],
 ['Concombre avec dattes','Le Prophète ﷺ mangeait les dattes fraîches avec le concombre (Boukhari, Mouslim).','Quelques rondelles de concombre avec tes dattes : le frais équilibre le sucré.',''],
-['Figues, grenade, raisin','Cités dans le Coran (sourate 95:1, sourate 55:68).','La grenade en hiver, les figues en été (ou sèches toute l’année, riches en calcium).','']
+['Figues, grenade, raisin','Cités dans le Coran (sourate 95:1, sourate 55:68).','La grenade en hiver, les figues en été, ou sèches toute l’année : riches en calcium.','']
 ];
 const ADAB=['Dire « Bismillah » avant de manger, et « Alhamdoulillah » à la fin.','Manger de la main droite, assis, et ce qui est devant soi.','La modération : « Le fils d’Adam ne remplit pas de récipient pire que son ventre… un tiers pour la nourriture, un tiers pour la boisson, un tiers pour la respiration. » (Tirmidhi, Ibn Maja). En OMAD : arrête-toi avant d’être plein.','Boire assis, en trois gorgées (Mouslim).','Ne jamais critiquer un plat : si on n’aime pas, on n’en mange pas (Boukhari).','Le jeûne du lundi et du jeudi était une habitude du Prophète ﷺ (Tirmidhi) : ton OMAD peut le rejoindre.'];
 $('#sun').innerHTML=SUN.map(s=>`<div class="card sun"><h3>${s[0]}</h3><p class="src">${s[1]}</p><p class="how">${s[2]}</p>${s[3]?`<p class="warn">${s[3]}</p>`:''}</div>`).join('');
 $('#adab').innerHTML=ADAB.map(a=>`<li>${a}</li>`).join('');
 
 /* ---------- ONGLETS ---------- */
-const TABS=['jeune','repas','besoins','sunna'];
-function show(t){if(!TABS.includes(t))t='jeune';
+const TABS={jeune:'Jeûne',repas:'Mon repas',besoins:'Mes besoins',sunna:'Sunna'};
+function show(t){if(!TABS[t])t='jeune';
   document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
-  TABS.forEach(x=>$('#'+x).hidden=x!==t);save('mf-tab',t);scrollTo(0,0)}
+  for(const x in TABS)$('#'+x).hidden=x!==t;
+  $('#ttl').textContent=TABS[t];save('mf-tab',t);scrollTo(0,0)}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)});
 
 drawNeeds();drawMeal();drawWater();drawFast();show(load('mf-tab','jeune'));
