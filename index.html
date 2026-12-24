@@ -3,415 +3,377 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ma forme</title>
+<meta name="claude:search" content="Une appli personnelle simple pour un repas par jour (OMAD) : un compteur de jeûne montre ce qui se passe dans le corps heure par heure, un suivi de l’eau, les besoins nutritionnels calculés pour un homme (protéines, calcium, magnésium, fer…), un repas unique idéal avec quantités, et les aliments recommandés dans la Sunna comme les dattes, la nigelle et la talbina. Style chaleureux terracotta et jaune.">
 <meta name="theme-color" content="#b9603a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="À table">
+<meta name="apple-mobile-web-app-title" content="Ma forme">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>À table, en famille</title>
-<meta name="claude:search" content="Une petite appli de recettes familiales faciles pour débutants, sans porc : repas du soir et goûters qui plaisent aux adultes comme aux tout-petits, avec les fruits et légumes de saison au Maroc. On filtre par légume, on garde la liste des recettes déjà cuisinées, on ajuste les portions et on coche les étapes. Style chaleureux terracotta et jaune, comme un carnet de cuisine illustré.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf2,#1d1410);--card:light-dark(#ffffff,#2a1d17);--ink:light-dark(#2b1a12,#fbeee2);--soft:light-dark(#6e5547,#cdb6a6);
---red:#b9603a;--redd:light-dark(#93472a,#f0a07a);--sun:#ffc93c;--sunl:light-dark(#fff0c2,#3b2e12);--leaf:light-dark(#2f8a4a,#6fd08f);--leafl:light-dark(#e6f4ea,#173222);--line:light-dark(#efe1d0,#43302a)}
+--red:#b9603a;--redd:light-dark(#93472a,#f0a07a);--sun:#ffc93c;--sunl:light-dark(#fff0c2,#3b2e12);--leaf:light-dark(#2f8a4a,#6fd08f);--leafl:light-dark(#e6f4ea,#173222);--line:light-dark(#efe1d0,#43302a);--track:light-dark(#f3e6d8,#3a2a22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
-button,input{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--red);color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));overflow:hidden}
-
-header h1{font-size:clamp(34px,6vw,52px);font-weight:700;margin-bottom:20px}
-header p{margin:10px 0 22px;max-width:38em;font-size:17px;opacity:.95}
-header svg{width:clamp(100px,18vw,190px);height:auto;display:block;margin-bottom:-6px}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav button{flex:1 0 auto;white-space:nowrap;border:0;background:#fff3;color:#fff;padding:10px 8px;min-height:44px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
-@media(max-width:480px){nav{gap:2px;margin-inline:-8px}nav button{padding:10px 4px;font-size:13px}nav b{margin-left:2px;padding:0 5px;font-size:13px}}
-@media(max-width:375px){nav button{padding:10px 2px}nav b{padding:0 4px}}
+.wrap{max-width:820px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff;padding-top:calc(14px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:5}
+nav{display:flex;gap:4px}
+nav button{flex:1 1 0;white-space:nowrap;border:0;background:#fff3;color:#fff;padding:10px 4px;min-height:46px;border-radius:14px 14px 0 0;font-weight:800;font-size:15px}
 nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-nav b:empty{display:none}nav b{background:var(--sun);color:#2b1a12;border-radius:20px;padding:0 7px;font-size:13px;margin-left:4px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:20px 4px}
-.tools input[type=search]{flex:1 1 220px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--card);font-size:16px}
-.chip{border:2px solid var(--line);background:var(--card);border-radius:30px;padding:6px 14px;min-height:44px;font-weight:700}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.s{border-color:light-dark(#bfe3c8,#2c5a3a)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px 4px}
-.pills span{font-weight:800;margin-right:4px}
-.big{background:var(--sun);color:#2b1a12;border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-block:12px 40px}
-.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 6px 18px #6b3a1a14;display:flex;flex-direction:column;transition:transform .15s;cursor:pointer}
-.card:hover{transform:translateY(-3px)}
-.card.off{opacity:.6}
-.pic{height:130px;display:grid;place-items:center;position:relative}
-.pic svg{height:110px;width:auto}
-.fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fffc;display:grid;place-items:center}
-.fav svg{width:22px;height:22px}
-.badge{position:absolute;left:10px;bottom:10px;background:#2f8a4a;color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:800}
-.badge.fish{background:#2a6fb0}
-.card .t{padding:12px 16px 16px;display:grid;gap:6px}
-.card h3{font-size:20px;font-weight:600}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--soft);font-size:14px;font-weight:700}
-.empty{padding:40px 0 60px;color:var(--soft);font-size:17px}
-/* fiche */
-dialog{border:0;padding:0;width:min(860px,100%);max-width:100%;max-height:100%;height:100%;margin:0 auto;background:var(--bg);color:var(--ink)}
-@media(min-width:700px){dialog{height:auto;max-height:92vh;margin-top:4vh;border-radius:24px}}
-dialog::backdrop{background:#2b1a12aa}
-.fh{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,3vw) 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;position:sticky;top:0;z-index:2}
-.fh svg{width:64px;height:64px}
-.fh h2{font-size:clamp(26px,4vw,36px)}
-.fh .meta{color:#fff;opacity:.9}
-.x{width:44px;height:44px;border-radius:50%;border:0;background:#fff3;color:#fff;font-size:24px;font-weight:800}
-.fb{padding:20px max(16px,3vw) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px}
-@media(max-width:640px){.fb{grid-template-columns:minmax(0,1fr)}}
-.fb h3{font-size:22px;margin:0 0 10px}
-.por{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700}
-.por button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;font-weight:800}
-.por span{font-size:22px;font-family:Fredoka,sans-serif;min-width:1.4em;text-align:center}
-ul.ing{list-style:none;padding:0;margin:0 0 14px}
-ul.ing label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
-ul.ing input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:2px}
-ul.ing input:checked+span{opacity:.5;text-decoration:line-through}
-ol.st{list-style:none;padding:0;margin:0;counter-reset:s}
-ol.st li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;cursor:pointer;border-bottom:1px dashed var(--line)}
-ol.st li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--sunl);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:19px}
-ol.st li.ok::before{content:"✓";background:var(--leaf);color:#fff}
-ol.st li.ok p{opacity:.5}
-ol.st p{margin:6px 0 0}
-.tip{border-radius:16px;padding:14px 16px;margin-top:16px}
-.tip h4{margin:0 0 4px;font-family:Fredoka,sans-serif;font-size:18px;font-weight:600}
-.tip p{margin:0}
-.kid{background:var(--sunl)}
-.help{background:var(--leafl)}
+main{padding-block:20px calc(40px + env(safe-area-inset-bottom,0px))}
+section[hidden]{display:none}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 1px 0 var(--line),0 6px 18px #6b3a1a12;margin-bottom:16px}
+.card>h2{font-size:24px;margin-bottom:10px}
 .note{font-size:14px;color:var(--soft)}
-.meta.did{color:var(--leaf)}
-.donebox{margin-top:18px;padding:14px 16px;border-radius:16px;border:2px dashed var(--line)}.donebox p{margin:0}.donebox .row{margin:10px 0 0}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.ghost{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 16px;min-height:44px;font-weight:700}
-footer{padding-block:20px calc(30px + env(safe-area-inset-bottom,0px));color:var(--soft);font-size:14px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
-.toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.big{background:var(--sun);color:#2b1a12;border:0;border-radius:16px;padding:12px 20px;min-height:52px;font-weight:800;font-size:17px;width:100%}
+.ghost{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;min-height:44px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* jeûne */
+.ring{position:relative;width:min(280px,78vw);margin:4px auto 14px}
+.ring svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .h{font-family:Fredoka,sans-serif;font-size:clamp(40px,12vw,54px);font-weight:700;line-height:1}
+.ring .s{font-weight:700;color:var(--soft);margin-top:6px}
+.phase{background:var(--sunl);border-radius:18px;padding:14px 16px;margin:14px 0}
+.phase h3{font-size:20px;margin-bottom:4px}
+.phase p{margin:0}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl b{font-family:Fredoka,sans-serif;font-size:17px;color:var(--soft)}
+.tl li.on b,.tl li.past b{color:var(--leaf)}
+.tl li.on{background:var(--leafl);border-radius:12px;padding-inline:8px;margin-inline:-8px;border-color:transparent}
+.tl h4{font-size:17px}
+.tl p{margin:2px 0 0;font-size:15px}
+.edit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.edit input{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px}
+.hist{display:grid;gap:6px;margin-top:8px}
+.hist div{display:grid;grid-template-columns:70px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.bar{height:12px;border-radius:8px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--leaf)}
+.bar i.lo{background:var(--sun)}
+/* eau */
+.water{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.water .v{font-family:Fredoka,sans-serif;font-size:30px;font-weight:700}
+.glasses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.glasses span{width:22px;height:30px;border:2px solid #3a8fd0;border-top:0;border-radius:0 0 6px 6px;position:relative;overflow:hidden}
+.glasses span.f::after{content:"";position:absolute;inset:6px 0 0;background:#3a8fd0}
+.round{width:52px;height:52px;border-radius:50%;border:0;background:#3a8fd0;color:#fff;font-size:28px;font-weight:800}
+.round.m{background:var(--track);color:var(--ink)}
+/* repas & besoins */
+.meal{list-style:none;padding:0;margin:0}
+.meal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.meal .q{font-weight:800;color:var(--redd);text-align:right;white-space:nowrap}
+.meal .w{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.step{font-family:Fredoka,sans-serif;font-size:15px;color:var(--soft);margin:16px 0 0;font-weight:600}
+.nut{display:grid;gap:10px}
+.nut div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.nut .bar{height:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.kpi div{background:var(--sunl);border-radius:16px;padding:12px 10px}
+.kpi b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(20px,6vw,28px);line-height:1.1}
+.kpi span{font-size:14px;font-weight:700;color:var(--soft)}
+.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.prof label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.prof input,.sel select{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--card);font-size:16px;width:100%}
+.sel{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:12px}
+.sel label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+details{border-bottom:1px dashed var(--line)}
+summary{list-style:none;cursor:pointer;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:19px}
+summary .t{font-weight:800;color:var(--redd);white-space:nowrap}
+details p{margin:0 0 8px}
+details ul{margin:0 0 12px;padding-left:20px}
+/* sunna */
+.sun h3{font-size:21px}
+.src{font-style:italic;margin:4px 0 8px;padding-left:12px;border-left:3px solid var(--sun)}
+.how{margin:0}
+.warn{margin-top:6px;font-size:14px;color:var(--redd);font-weight:700}
+.adab{margin:0;padding-left:20px}
+.adab li{margin-bottom:8px}
+.disc{font-size:14px;color:var(--soft);padding-top:8px}
+@media(max-width:420px){nav button{font-size:14px}.prof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.prof label:first-child{grid-column:1/-1}.nut div{grid-template-columns:92px minmax(0,1fr) auto;font-size:14px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div>
-      <nav id="nav">
-        <button data-tab="repas" aria-pressed="true">Repas</button>
-        <button data-tab="gouter" aria-pressed="false">Goûters</button>
-        <button data-tab="fav" aria-pressed="false">Favoris <b id="nf">0</b></button>
-        <button data-tab="faites" aria-pressed="false">Faites <b id="nd"></b></button>
-      </nav>
-    </div>
+    <nav id="nav">
+      <button data-tab="jeune" aria-pressed="true">Jeûne</button>
+      <button data-tab="repas" aria-pressed="false">Mon repas</button>
+      <button data-tab="besoins" aria-pressed="false">Besoins</button>
+      <button data-tab="sunna" aria-pressed="false">Sunna</button>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <div id="tools">
-    <div class="tools">
-      <input type="search" id="q" placeholder="Chercher : poulet, lentilles, banane…" aria-label="Chercher une recette">
-      <button class="chip" id="fast" aria-pressed="false">30 min max</button>
-      <button class="big" id="rand">Une idée au hasard</button>
+
+<!-- JEÛNE -->
+<section id="jeune">
+  <div class="card">
+    <div class="ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--leaf)" stroke-width="16" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553"/></svg>
+      <div class="c"><div class="h" id="hh">0 h 00</div><div class="s" id="hs">de jeûne</div></div>
     </div>
-    <div class="pills" id="pills"></div>
+    <button class="big" id="main">J’ai fini mon repas</button>
+    <div class="phase" id="phase"></div>
+    <div class="edit"><span class="note">Oublié d’appuyer ? J’ai fini de manger à</span><input type="time" id="tfix" aria-label="Heure de fin du repas"><button class="ghost" id="fix">Corriger</button></div>
   </div>
-  <div id="view"></div>
+
+  <div class="card">
+    <h2>Eau aujourd’hui</h2>
+    <div class="water">
+      <button class="round m" id="wm" aria-label="Retirer un verre">−</button>
+      <div><div class="v" id="wv">0 L</div><div class="note" id="wg"></div></div>
+      <button class="round" id="wp" aria-label="Ajouter un verre">+</button>
+    </div>
+    <div class="glasses" id="gl" aria-hidden="true"></div>
+    <p class="note">Un appui = un verre de 25 cl. Pendant le jeûne, l’eau est permise : bois régulièrement, pas tout au repas.</p>
+  </div>
+
+  <div class="card">
+    <h2>Ce qui se passe dans ton corps</h2>
+    <ul class="tl" id="tl"></ul>
+    <p class="note">Ces étapes sont des moyennes : elles varient selon la personne et le repas précédent. La plupart des bienfaits du OMAD viennent surtout de manger moins et mieux.</p>
+  </div>
+
+  <div class="card">
+    <h2>Mes derniers jeûnes</h2>
+    <div class="hist" id="hist"></div>
+  </div>
+</section>
+
+<!-- REPAS -->
+<section id="repas" hidden>
+  <div class="card">
+    <h2>Ton repas unique idéal</h2>
+    <p class="note">À manger dans l’ordre, sur environ 1 heure, en mâchant bien. Quantités pour toi, 1,80 m et 94 kg.</p>
+    <div id="meal"></div>
+  </div>
+  <div class="card">
+    <h2>Ce que ce repas t’apporte</h2>
+    <div class="nut" id="nut"></div>
+    <p class="note">Comparé à tes besoins (onglet Besoins). Valeurs approximatives, d’après les tables de composition des aliments.</p>
+  </div>
+  <div class="card">
+    <h2>Pour varier</h2>
+    <ul class="meal" id="swap"></ul>
+  </div>
+</section>
+
+<!-- BESOINS -->
+<section id="besoins" hidden>
+  <div class="card">
+    <h2>Mon profil</h2>
+    <div class="prof">
+      <label>Âge<input type="number" id="age" inputmode="numeric" min="18" max="90"></label>
+      <label>Taille (cm)<input type="number" id="tai" inputmode="numeric" min="140" max="220"></label>
+      <label>Poids (kg)<input type="number" id="poi" inputmode="decimal" min="40" max="250" step="0.1"></label>
+    </div>
+    <div class="sel">
+      <label>Activité<select id="act"><option value="1.2">Peu actif (bureau, peu de marche)</option><option value="1.375">Un peu actif (marche, sport 1 à 3 fois)</option><option value="1.55">Actif (sport 3 à 5 fois ou travail physique)</option></select></label>
+      <label>Objectif<select id="obj"><option value="perdre">Perdre du poids doucement</option><option value="garder">Garder mon poids</option></select></label>
+    </div>
+    <div class="kpi" id="kpi"></div>
+    <p class="note" id="imc"></p>
+  </div>
+  <div class="card">
+    <h2>Par jour, il te faut</h2>
+    <p class="note">Touche une ligne pour voir à quoi ça sert et où le trouver.</p>
+    <div id="mic"></div>
+  </div>
+  <p class="disc">Repères pour un homme de 19 à 50 ans (ANSES, EFSA et NIH). Ce sont des informations générales, pas un avis médical : avant de jeûner longtemps, surtout avec un traitement (diabète, tension), parles-en à ton médecin. Une prise de sang par an (vitamine D, fer, cholestérol, glycémie) permet de vérifier que tout va bien.</p>
+</section>
+
+<!-- SUNNA -->
+<section id="sunna" hidden>
+  <div id="sun"></div>
+  <div class="card">
+    <h2>Les bonnes manières de manger</h2>
+    <ul class="adab" id="adab"></ul>
+  </div>
+</section>
+
 </main>
-
-<footer class="wrap">Quantités pour 2 adultes et 2 petits (4 portions), à ajuster avec + et −. Les saisons sont celles des marchés marocains, à quelques semaines près selon les régions. Favoris et recettes faites restent enregistrés sur ce téléphone.</footer>
-
-<dialog id="dlg" aria-labelledby="dt"></dialog>
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-const ICON={
-pates:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="36" ry="5" fill="#0002"/><path d="M12 50h76c0 20-16 36-38 36S12 70 12 50z" fill="#fff"/><path d="M70 52c0 18-10 30-24 34 22 0 42-14 42-34z" fill="#0001"/><ellipse cx="50" cy="50" rx="38" ry="8" fill="#ffd96e"/><path d="M24 48q8-10 16 0t16 0 16 0" stroke="#e8a92a" stroke-width="4" fill="none"/><circle cx="40" cy="44" r="5" fill="#b9603a"/><circle cx="60" cy="46" r="4" fill="#5fb06e"/></svg>',
-plat:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="40" ry="6" fill="#0002"/><ellipse cx="50" cy="62" rx="44" ry="20" fill="#fff"/><ellipse cx="50" cy="60" rx="32" ry="13" fill="#f3ebe2"/><path d="M30 58c0-12 14-18 22-14 8-6 20 2 18 12-2 8-36 12-40 2z" fill="#c2702f"/><path d="M36 52c6-4 14-4 20 0" stroke="#e7a25c" stroke-width="3" fill="none"/><circle cx="68" cy="62" r="6" fill="#5fb06e"/><circle cx="74" cy="56" r="5" fill="#4a9a5a"/></svg>',
-tajine:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="40" ry="5" fill="#0002"/><ellipse cx="50" cy="80" rx="42" ry="9" fill="#b8341f"/><path d="M22 78C28 56 42 30 50 22c8 8 22 34 28 56-10 4-46 4-56 0z" fill="#e07a4a"/><path d="M50 22c8 8 22 34 28 56-6 2-14 3-22 3 6-20 2-44-6-59z" fill="#0002"/><path d="M30 68c12 3 28 3 40 0" stroke="#ffd96e" stroke-width="3" fill="none"/><circle cx="50" cy="19" r="5" fill="#e07a4a"/></svg>',
-soupe:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="34" ry="5" fill="#0002"/><path d="M14 48h72c0 22-16 38-36 38S14 70 14 48z" fill="#fff"/><ellipse cx="50" cy="48" rx="36" ry="8" fill="#f08a2c"/><ellipse cx="44" cy="46" rx="8" ry="2.5" fill="#fff8"/><path d="M40 34c-4-8 4-12 0-20M58 34c-4-8 4-12 0-20" stroke="#c9b8a8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
-gateau:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="86" rx="40" ry="6" fill="#0002"/><path d="M16 50h68v28c0 4-16 8-34 8s-34-4-34-8z" fill="#e3a25a"/><path d="M62 50h22v28c0 4-8 6-22 7z" fill="#0001"/><ellipse cx="50" cy="50" rx="34" ry="9" fill="#f6c27a"/><path d="M16 50c6 10 12 0 18 8s12-6 16 4 12-8 18 2 10-6 16-8" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="40" r="6" fill="#b9603a"/></svg>',
-biscuit:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="84" rx="34" ry="5" fill="#0002"/><circle cx="50" cy="54" r="30" fill="#d9964b"/><path d="M50 84a30 30 0 0 0 30-30c0 10-14 26-30 26z" fill="#0001"/><circle cx="40" cy="44" r="5" fill="#5a3216"/><circle cx="60" cy="50" r="4" fill="#5a3216"/><circle cx="46" cy="64" r="4.5" fill="#5a3216"/><circle cx="64" cy="66" r="3" fill="#5a3216"/></svg>',
-fruit:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="34" ry="5" fill="#0002"/><circle cx="50" cy="56" r="30" fill="#f28a1e"/><path d="M50 86a30 30 0 0 0 28-40c2 20-10 36-28 40z" fill="#0002"/><ellipse cx="38" cy="44" rx="6" ry="10" fill="#fff5" transform="rotate(30 38 44)"/><path d="M50 28c0-8 2-12 6-16" stroke="#6b4423" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 22c10-8 20-4 22 0-10 6-18 6-22 0z" fill="#4a9a5a"/></svg>',
-verre:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="24" ry="4" fill="#0002"/><path d="M30 20h40l-6 66H36z" fill="#fff"/><path d="M32 40h36l-4 46H36z" fill="#f3d9a6"/><path d="M58 40h10l-4 46h-8z" fill="#0001"/><path d="M60 22l10-14" stroke="#b9603a" stroke-width="4" stroke-linecap="round"/></svg>'
-};
-const BG={pates:'#ffe6a6',plat:'#ffd8c8',tajine:'#ffd2bf',soupe:'#ffe1bf',gateau:'#f9d6e0',biscuit:'#f3e3c9',fruit:'#d9efd8',verre:'#f6e7c8'};
-
-/* Saisons au Maroc : [nom, mois début, mois fin] — 1..12, l'intervalle peut passer par janvier */
-const SAI={
-courgette:['Courgette',1,12],pdt:['Pomme de terre',1,12],poivron:['Poivron',1,12],carotte:['Carotte',1,12],oignon:['Oignon',1,12],tomate:['Tomate',1,12],
-courge:['Courge',9,3],choufleur:['Chou-fleur',11,4],epinards:['Épinards',11,4],navet:['Navet',10,4],petitspois:['Petits pois',12,5],aubergine:['Aubergine',5,11],
-haricots:['Haricots verts',1,12],patatedouce:['Patate douce',10,3],feves:['Fèves',1,5],
-avocat:['Avocat',10,4],orange:['Orange',11,5],clementine:['Clémentine',10,2],pomme:['Pomme',8,4],poire:['Poire',7,12],banane:['Banane',1,12],datte:['Dattes',1,12],fraise:['Fraise',1,5],melon:['Melon',5,9],peche:['Pêche',6,9]
-};
-const BASE=['courgette','pdt','poivron','carotte','oignon','tomate','banane','datte'];
-const M=new Date().getMonth()+1;
-const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][M-1];
-const ok=k=>{const[,a,b]=SAI[k];return a<=b?M>=a&&M<=b:M>=a||M<=b};
-
-/* p = protéine (poulet, boeuf, oeuf, vege, poisson) ; v = produits frais ; g = [quantité pour 4, unité, ingrédient] */
-const R=[
-{id:'pates-poulet',n:'Pâtes au poulet, courgettes et crème',c:'repas',i:'pates',t:25,d:'Très facile',p:'poulet',v:['courgette','oignon'],
- g:[[300,'g','de pâtes (coquillettes ou penne)'],[300,'g','de blanc de poulet'],[2,'','courgettes'],[1,'','oignon'],[20,'cl','de crème fraîche'],[50,'g','de fromage râpé'],[2,'c. à soupe','d’huile'],[null,'','sel, une pincée de curcuma']],
- s:['Coupe le poulet en petits dés, les courgettes en petits cubes et l’oignon très finement.','Fais chauffer l’huile dans une grande poêle, feu moyen. Ajoute l’oignon 2 min, puis le poulet 5 min, jusqu’à ce qu’il ne soit plus rose.','Ajoute les courgettes, le curcuma et une pincée de sel. Laisse cuire 8 min en remuant de temps en temps.','Pendant ce temps, fais cuire les pâtes dans une grande casserole d’eau bouillante salée (temps indiqué sur le paquet).','Égoutte les pâtes, verse-les dans la poêle avec la crème et le fromage. Mélange : c’est prêt.'],
- k:'Les courgettes fondent dans la crème : les enfants ne les voient presque pas. Coupe le poulet tout petit pour la petite.',h:'Verser le fromage et mélanger, une fois la poêle hors du feu.'},
-{id:'boulettes',n:'Boulettes de bœuf à la tomate',c:'repas',i:'plat',t:40,d:'Facile',p:'boeuf',v:['tomate','oignon'],
- g:[[500,'g','de viande hachée de bœuf'],[1,'','œuf'],[3,'c. à soupe','de chapelure (ou de pain rassis émietté)'],[1,'','oignon'],[1,'','gousse d’ail'],[6,'','tomates bien mûres (ou 1 bocal de coulis)'],[300,'g','de riz ou de pâtes'],[2,'c. à soupe','d’huile d’olive'],[null,'','sel, cumin, persil']],
- s:['Dans un saladier, mélange avec les mains la viande, l’œuf, la chapelure, une pincée de sel et de cumin.','Forme des boulettes de la taille d’une noix (environ 20).','Coupe les tomates en deux et râpe-les sur une grosse râpe : la peau reste dans ta main, jette-la.','Fais chauffer l’huile dans une grande poêle, feu moyen. Dore les boulettes 5 min en les retournant.','Ajoute l’oignon et l’ail hachés 2 min, puis les tomates râpées. Couvre et laisse mijoter 20 min à feu doux. Parsème de persil.','Pendant la cuisson, prépare le riz ou les pâtes comme indiqué sur le paquet.'],
- k:'Fais quelques boulettes plus petites pour les enfants, et écrase-les à la fourchette dans l’assiette de la petite.',h:'Rouler les boulettes. Lavez bien les mains avant et après (viande crue).'},
-{id:'poulet-four',n:'Poulet au four, pommes de terre, carottes et oignons',c:'repas',i:'plat',t:55,d:'Très facile',p:'poulet',v:['pdt','carotte','oignon'],
- g:[[4,'','cuisses de poulet'],[800,'g','de pommes de terre'],[3,'','carottes'],[2,'','oignons'],[3,'c. à soupe','d’huile d’olive'],[1,'c. à café','de paprika doux'],[1,'c. à café','de cumin'],[null,'','sel, thym, 2 gousses d’ail']],
- s:['Préchauffe le four à 200 °C.','Lave les pommes de terre (pas besoin de les éplucher) et coupe-les en gros cubes. Épluche les carottes en rondelles et les oignons en quartiers.','Mets tous les légumes dans un grand plat avec l’huile, les épices, l’ail écrasé et le sel. Mélange avec les mains.','Pose le poulet par-dessus, peau vers le haut.','Enfourne 45 min. Le poulet est cuit quand le jus qui coule en le piquant est transparent, pas rose.'],
- k:'Retire la peau et les os pour les petits, et coupe la viande en lamelles fines.',h:'Mélanger les légumes avec l’huile dans le plat (avant de poser le poulet cru).'},
-{id:'tajine-kefta',n:'Tajine de kefta aux œufs',c:'repas',i:'tajine',t:35,d:'Facile',p:'boeuf',v:['tomate','oignon'],
- g:[[500,'g','de kefta (viande hachée)'],[5,'','tomates bien mûres'],[1,'','oignon'],[4,'','œufs'],[2,'c. à soupe','d’huile d’olive'],[null,'','cumin, paprika, sel, persil et coriandre'],[null,'','pain pour saucer']],
- s:['Mélange la viande avec cumin, paprika, sel et persil haché. Fais des petites boulettes de la taille d’une bille.','Râpe les tomates (la peau reste dans ta main) et hache l’oignon.','Dans le tajine ou une grande poêle, mets l’huile, l’oignon et les tomates. Laisse cuire 10 min à feu moyen.','Pose les boulettes dans la sauce, couvre et laisse cuire 12 min à feu doux.','Casse les œufs entre les boulettes, couvre et laisse 6 à 8 min, jusqu’à ce que le blanc soit tout blanc. Coriandre dessus, et c’est servi.'],
- k:'Pour les petits, laisse cuire leurs œufs un peu plus longtemps : le jaune doit être pris. Pas de piment dans la sauce.',h:'Rouler les mini-boulettes.'},
-{id:'tortilla',n:'Tortilla pommes de terre, oignon et poivron',c:'repas',i:'plat',t:35,d:'Facile',p:'oeuf',v:['pdt','oignon','poivron'],
- g:[[6,'','œufs'],[500,'g','de pommes de terre'],[1,'','oignon'],[1,'','poivron rouge'],[50,'g','de fromage râpé'],[3,'c. à soupe','d’huile'],[null,'','sel']],
- s:['Épluche et coupe les pommes de terre en petits cubes (1 cm). Coupe l’oignon et le poivron en petits morceaux.','Fais chauffer l’huile dans une poêle, feu moyen. Fais cuire les pommes de terre, l’oignon et le poivron 15 min avec un couvercle, en remuant de temps en temps.','Bats les œufs à la fourchette avec le fromage et une pincée de sel.','Verse les œufs sur les légumes. Baisse le feu, couvre, et laisse cuire 8 à 10 min sans toucher, jusqu’à ce que le dessus soit pris.','Fais glisser sur une assiette et coupe en parts. Bonne chaude ou froide, avec une salade.'],
- k:'Les œufs doivent être bien cuits pour les petits : pas de centre baveux.',h:'Casser les œufs dans un bol (et repêcher les coquilles ensemble).'},
-{id:'gratin-courgettes',n:'Gratin de courgettes et pommes de terre',c:'repas',i:'plat',t:55,d:'Facile',p:'oeuf',v:['courgette','pdt','oignon'],
- g:[[3,'','courgettes'],[4,'','pommes de terre'],[1,'','oignon'],[3,'','œufs'],[20,'cl','de crème fraîche (ou de lait)'],[100,'g','de fromage râpé'],[null,'','sel, muscade']],
- s:['Préchauffe le four à 190 °C. Huile un grand plat.','Épluche les pommes de terre, coupe-les en rondelles fines et fais-les cuire 10 min dans l’eau bouillante salée. Égoutte.','Coupe les courgettes en rondelles et l’oignon finement.','Range les pommes de terre, les courgettes et l’oignon en couches dans le plat.','Bats les œufs, la crème, la moitié du fromage, le sel et la muscade. Verse sur les légumes, ajoute le reste de fromage.','Enfourne 35 min, jusqu’à ce que ce soit bien doré.'],
- k:'Texture fondante, parfaite pour la petite. Avec un peu de poulet ou de kefta à côté pour les grands affamés.',h:'Ranger les rondelles dans le plat comme un puzzle.'},
-{id:'lentilles-coco',n:'Lentilles corail aux carottes et lait de coco',c:'repas',i:'soupe',t:30,d:'Très facile',p:'vege',v:['carotte','oignon'],
- g:[[250,'g','de lentilles corail'],[2,'','carottes'],[1,'','oignon'],[40,'cl','de lait de coco (1 boîte)'],[60,'cl','d’eau'],[1,'c. à café','de curcuma'],[1,'c. à café','de cumin'],[250,'g','de riz (ou du pain)'],[2,'c. à soupe','d’huile']],
- s:['Rince les lentilles dans une passoire sous l’eau froide.','Hache l’oignon, épluche et râpe les carottes.','Fais revenir l’oignon dans l’huile 3 min, feu moyen, puis ajoute les carottes et les épices 1 min.','Ajoute les lentilles, le lait de coco et l’eau. Laisse cuire 20 min à feu doux en remuant souvent : ça doit devenir crémeux. Sale à la fin.','Pendant ce temps, fais cuire le riz.'],
- k:'Doux, crémeux et sans morceaux : idéal pour 2 ans. Pas de piment, les adultes en ajoutent dans leur assiette.',h:'Rincer les lentilles dans la passoire.'},
-{id:'poulet-poischiches',n:'Poulet doux aux pois chiches et épinards',c:'repas',i:'tajine',t:35,d:'Facile',p:'poulet',v:['epinards','oignon','tomate'],
- g:[[500,'g','de blanc ou de haut de cuisse de poulet'],[400,'g','de pois chiches cuits (1 boîte)'],[200,'g','d’épinards frais (ou surgelés)'],[1,'','oignon'],[2,'','tomates'],[15,'cl','de crème (ou de lait de coco)'],[1,'c. à soupe','de curry doux'],[2,'c. à soupe','d’huile'],[250,'g','de riz']],
- s:['Coupe le poulet en morceaux, hache l’oignon, râpe les tomates. Rince les pois chiches.','Fais dorer le poulet dans l’huile 5 min, feu moyen. Ajoute l’oignon et le curry 2 min.','Ajoute les tomates et les pois chiches, couvre et laisse 15 min à feu doux.','Ajoute les épinards et la crème, remue 3 min : les épinards fondent. Sale.','Sers avec le riz.'],
- k:'Écrase les pois chiches à la fourchette pour la petite : entiers, ils peuvent se coincer.',h:'Laver les épinards dans un grand saladier d’eau.'},
-{id:'riz-saute',n:'Riz sauté au poulet, œufs, petits pois et carottes',c:'repas',i:'pates',t:25,d:'Facile',p:'poulet',v:['carotte'],
- g:[[250,'g','de riz (idéalement cuit la veille)'],[250,'g','de blanc de poulet'],[3,'','œufs'],[150,'g','de petits pois (frais ou surgelés)'],[2,'','carottes'],[2,'c. à soupe','de sauce soja'],[2,'c. à soupe','d’huile']],
- s:['Si le riz n’est pas déjà cuit, cuis-le et laisse-le refroidir étalé dans une assiette.','Bats les œufs. Fais-les cuire en omelette fine dans la poêle huilée, puis coupe-la en lanières.','Dans la même poêle, fais revenir le poulet en petits dés 5 min, puis les carottes en petits cubes et les petits pois 5 min.','Ajoute le riz, fais sauter 5 min à feu vif en remuant.','Ajoute l’omelette et la sauce soja, mélange.'],
- k:'Sers la part des enfants avant d’ajouter la sauce soja, très salée.',h:'Battre les œufs.'},
-{id:'veloute-courge',n:'Velouté de courge et tartines au fromage',c:'repas',i:'soupe',t:35,d:'Très facile',p:'vege',v:['courge','carotte','pdt','oignon'],
- g:[[1,'kg','de courge (potiron, butternut)'],[2,'','carottes'],[2,'','pommes de terre'],[1,'','oignon'],[1,'','cube de bouillon de légumes'],[10,'cl','de crème ou de lait'],[4,'tranches','de pain'],[4,'portions','de fromage frais à tartiner']],
- s:['Épluche la courge, les carottes, les pommes de terre et l’oignon. Coupe le tout en morceaux.','Mets-les dans une grande casserole, couvre juste d’eau, ajoute le cube de bouillon.','Fais cuire 25 min à feu moyen : un couteau doit s’enfoncer tout seul.','Mixe avec un mixeur plongeant (garde-le au fond pour éviter les éclaboussures). Ajoute la crème.','Fais griller le pain et tartine-le de fromage frais.'],
- k:'Laisse refroidir le bol des petits quelques minutes et vérifie la température avec ton doigt.',h:'Tartiner le pain et tremper les mouillettes.'},
-{id:'soupe-vermicelles',n:'Soupe de légumes aux vermicelles',c:'repas',i:'soupe',t:40,d:'Très facile',p:'vege',v:['carotte','courgette','navet','pdt','tomate'],
- g:[[3,'','carottes'],[1,'','courgette'],[2,'','navets'],[2,'','pommes de terre'],[1,'','tomate'],[1,'','oignon'],[80,'g','de vermicelles'],[1,'','cube de bouillon'],[null,'','sel, persil, une pincée de curcuma']],
- s:['Épluche les légumes et coupe-les en petits cubes, tous à peu près de la même taille.','Mets-les dans une grande casserole avec 1,5 litre d’eau, le cube, le curcuma.','Laisse cuire 25 min à feu moyen.','Ajoute les vermicelles et laisse encore 5 min.','Sale, ajoute le persil haché, sers avec du pain.'],
- k:'Écrase les légumes à la fourchette dans le bol de la petite.',h:'Verser les vermicelles (et les compter, s’ils veulent).'},
-{id:'gratin-choufleur',n:'Gratin de pâtes et chou-fleur',c:'repas',i:'pates',t:40,d:'Facile',p:'vege',v:['choufleur'],
- g:[[1,'','petit chou-fleur'],[250,'g','de pâtes courtes'],[30,'cl','de lait'],[20,'cl','de crème'],[2,'','œufs'],[120,'g','de fromage râpé'],[null,'','sel, muscade']],
- s:['Préchauffe le four à 200 °C.','Détache le chou-fleur en petits bouquets. Fais-les cuire 5 min dans une grande casserole d’eau bouillante salée, puis ajoute les pâtes et laisse cuire le temps du paquet moins 2 min.','Égoutte et verse dans un plat.','Bats le lait, la crème, les œufs, la moitié du fromage, sel et muscade. Verse dessus, puis le reste du fromage.','Enfourne 20 min, jusqu’à ce que ce soit doré.'],
- k:'Le chou-fleur bien cuit dans le fromage, c’est la meilleure façon de le faire aimer.',h:'Détacher les bouquets de chou-fleur avec les doigts.'},
-{id:'galettes-courgettes',n:'Galettes de courgettes au fromage',c:'repas',i:'biscuit',t:30,d:'Facile',p:'oeuf',v:['courgette'],
- g:[[3,'','courgettes'],[2,'','œufs'],[80,'g','de farine'],[60,'g','de fromage râpé'],[null,'','persil, sel'],[4,'c. à soupe','d’huile'],[2,'','yaourts nature (pour la sauce)'],[250,'g','de riz ou une salade']],
- s:['Râpe les courgettes (avec la peau) sur une grosse râpe.','Mets-les dans un torchon propre et serre fort au-dessus de l’évier pour faire sortir l’eau. C’est le secret.','Mélange les courgettes avec les œufs, la farine, le fromage, le persil et une pincée de sel.','Fais chauffer l’huile dans une poêle, feu moyen. Dépose des cuillerées de pâte, aplatis-les, 3 min de chaque côté.','Sers avec le yaourt mélangé à un peu de sel et de menthe, et du riz.'],
- k:'Les petits les mangent avec les doigts, comme des crêpes. Fais-les petites.',h:'Tourner la pâte et ajouter le fromage.'},
-{id:'poivrons-farcis',n:'Poivrons farcis au bœuf et au riz',c:'repas',i:'plat',t:60,d:'Facile',p:'boeuf',v:['poivron','oignon','tomate'],
- g:[[4,'','gros poivrons'],[300,'g','de viande hachée'],[100,'g','de riz'],[1,'','oignon'],[3,'','tomates'],[50,'g','de fromage râpé'],[null,'','sel, cumin, persil']],
- s:['Fais cuire le riz 10 min dans l’eau bouillante (il finira de cuire au four). Égoutte. Préchauffe le four à 190 °C.','Coupe le haut des poivrons comme un chapeau, retire les graines.','Fais revenir l’oignon haché et la viande 8 min. Ajoute 1 tomate râpée, le riz, le cumin, le sel et le persil.','Remplis les poivrons, pose-les debout dans un plat. Râpe les 2 autres tomates autour, avec un verre d’eau.','Mets les chapeaux, enfourne 35 min. Ajoute le fromage 5 min avant la fin.'],
- k:'Pour les petits, sers la farce à la cuillère avec un peu de poivron bien fondant coupé fin.',h:'Remplir les poivrons à la cuillère.'},
-{id:'wraps-poulet',n:'Wraps au poulet, avocat et carotte râpée',c:'repas',i:'plat',t:20,d:'Très facile',p:'poulet',v:['avocat','carotte'],
- g:[[4,'','grandes galettes (tortillas) ou pains pita'],[400,'g','de blanc de poulet'],[2,'','avocats bien mûrs'],[2,'','carottes'],[1,'','citron'],[4,'c. à soupe','de fromage frais'],[null,'','sel, paprika, laitue']],
- s:['Coupe le poulet en lanières, saupoudre de paprika et de sel. Fais-le dorer 8 min dans une poêle huilée.','Écrase les avocats avec un filet de citron et une pincée de sel.','Épluche et râpe les carottes.','Tartine chaque galette de fromage frais puis d’avocat. Ajoute poulet, carottes et laitue.','Roule bien serré et coupe en deux.'],
- k:'Pour la petite, coupe le wrap en rondelles comme des petits rouleaux.',h:'Chacun garnit son wrap : ils mangent mieux ce qu’ils ont préparé.'},
-{id:'pizza',n:'Pizza maison poulet et poivrons',c:'repas',i:'plat',t:30,d:'Très facile',p:'poulet',v:['poivron','tomate'],
- g:[[1,'','pâte à pizza toute prête'],[3,'','tomates (ou 3 c. à soupe de concentré)'],[1,'','boule de mozzarella'],[200,'g','de poulet cuit (un reste convient)'],[1,'','poivron'],[10,'','olives dénoyautées'],[null,'','origan']],
- s:['Préchauffe le four à 220 °C.','Déroule la pâte sur la plaque, avec son papier.','Râpe les tomates et étale-les avec le dos d’une cuillère, en laissant 1 cm de bord.','Ajoute la mozzarella en morceaux, le poulet émincé, le poivron en lamelles, les olives coupées et l’origan.','Enfourne 12 à 15 min, jusqu’à ce que les bords soient dorés.'],
- k:'Coupe les olives en 4 pour les petits (et vérifie qu’il n’y a pas de noyau). Part en bandes fines pour la petite.',h:'Chacun décore son coin de pizza.'},
-{id:'hachis',n:'Hachis parmentier',c:'repas',i:'plat',t:50,d:'Facile',p:'boeuf',v:['pdt','oignon','carotte'],
- g:[[1,'kg','de pommes de terre'],[400,'g','de viande hachée'],[1,'','oignon'],[1,'','carotte'],[20,'cl','de lait'],[40,'g','de beurre'],[60,'g','de fromage râpé'],[null,'','sel, muscade']],
- s:['Épluche les pommes de terre, coupe-les en morceaux et fais-les cuire 20 min dans l’eau bouillante salée.','Pendant ce temps, fais revenir l’oignon émincé et la carotte râpée avec un peu de beurre, puis ajoute la viande 8 min en l’émiettant.','Préchauffe le four à 200 °C.','Égoutte les pommes de terre, écrase-les avec le beurre, le lait chaud et une pincée de muscade.','Dans un plat : la viande au fond, la purée dessus, le fromage par-dessus. Enfourne 15 min.'],
- k:'Tout est tendre, parfait pour les petits. Sers-leur une part du bord, moins brûlante.',h:'Écraser la purée au presse-purée.'},
-{id:'pates-thon',n:'Pâtes au thon et à la tomate',c:'repas',i:'pates',t:20,d:'Très facile',p:'poisson',v:['tomate','oignon'],
- g:[[300,'g','de pâtes'],[2,'boîtes','de thon au naturel (environ 280 g)'],[5,'','tomates (ou 1 bocal de coulis)'],[1,'','oignon'],[2,'c. à soupe','d’huile d’olive'],[40,'g','de fromage râpé'],[null,'','sel, origan ou basilic']],
- s:['Hache l’oignon et râpe les tomates (la peau reste dans ta main).','Fais revenir l’oignon dans l’huile 3 min, ajoute les tomates et l’origan, laisse 10 min à feu doux.','Pendant ce temps, fais cuire les pâtes.','Égoutte le thon et émiette-le dans la sauce, 2 min.','Mélange avec les pâtes et le fromage.'],
- k:'Le thon en boîte n’a aucune arête : c’est la façon la plus simple de faire goûter le poisson.',h:'Émietter le thon avec une fourchette.'},
-{id:'batonnets-poisson',n:'Bâtonnets de poisson maison et purée de carottes',c:'repas',i:'plat',t:35,d:'Facile',p:'poisson',v:['carotte','pdt'],
- g:[[500,'g','de filets de merlan ou colin surgelés, sans arêtes'],[1,'','œuf'],[60,'g','de chapelure'],[3,'c. à soupe','de farine'],[500,'g','de carottes'],[2,'','pommes de terre'],[20,'g','de beurre'],[3,'c. à soupe','d’huile'],[1,'','citron']],
- s:['Laisse décongeler les filets au frigo le matin (ou 1 h dans un sac fermé dans l’eau froide). Sèche-les avec du papier.','Épluche les carottes et les pommes de terre, coupe-les en morceaux et fais-les cuire 20 min dans l’eau bouillante.','Passe tes doigts sur chaque filet, dans les deux sens : s’il reste une arête, tu la sens et tu la retires. Coupe en bâtonnets.','Prépare 3 assiettes : farine, œuf battu, chapelure. Passe chaque bâtonnet dans les 3, dans cet ordre, puis fais-les dorer à la poêle 3 min de chaque côté.','Égoutte les légumes et écrase-les avec le beurre. Un filet de citron sur le poisson.'],
- k:'Achète des filets marqués « sans arêtes » et vérifie quand même avec les doigts. Doré comme ça, le goût de poisson est très doux.',h:'La chaîne farine-œuf-chapelure. Lavez bien les mains après.'},
-/* goûters */
-{id:'yaourt',n:'Gâteau au yaourt à l’orange',c:'gouter',i:'gateau',t:45,d:'Très facile',p:'',v:['orange'],
- g:[[1,'pot','de yaourt nature (le pot sert de mesure)'],[1.5,'pot','de sucre'],[3,'pots','de farine'],[0.5,'pot','d’huile'],[3,'','œufs'],[1,'sachet','de levure chimique'],[1,'','orange (zeste et jus)']],
- s:['Préchauffe le four à 180 °C. Huile un moule.','Vide le yaourt dans un saladier, garde le pot : c’est ta mesure.','Râpe la peau de l’orange (juste l’orange, pas le blanc) et presse le jus.','Ajoute dans l’ordre en mélangeant : le sucre, les œufs, le zeste, la farine et la levure, puis l’huile et la moitié du jus.','Verse dans le moule, enfourne 30 à 35 min. Un couteau planté au centre doit ressortir sec. Arrose avec le reste du jus.'],
- k:'Le gâteau idéal pour commencer : impossible à rater.',h:'Compter et verser les pots. Ils peuvent presque tout faire.'},
-{id:'oranges-cannelle',n:'Oranges à la cannelle',c:'gouter',i:'fruit',t:10,d:'Très facile',p:'',v:['orange'],
- g:[[4,'','oranges'],[1,'c. à café','de cannelle'],[1,'c. à soupe','de sucre glace (facultatif)'],[null,'','quelques gouttes d’eau de fleur d’oranger']],
- s:['Épluche les oranges à vif : coupe le haut et le bas, puis la peau et le blanc en suivant la forme du fruit.','Coupe en rondelles fines et retire les pépins.','Range sur une assiette, ajoute quelques gouttes de fleur d’oranger.','Saupoudre de cannelle (et de sucre glace).'],
- k:'Pour la petite, coupe les rondelles en petits morceaux et vérifie les pépins.',h:'Saupoudrer la cannelle avec une petite passoire.'},
-{id:'lait-dattes',n:'Lait frappé banane et dattes',c:'gouter',i:'verre',t:5,d:'Très facile',p:'',v:['banane','datte'],
- g:[[2,'','bananes'],[6,'','dattes'],[50,'cl','de lait froid'],[null,'','une pincée de cannelle']],
- s:['Retire les noyaux des dattes : ouvre-les en deux avec les doigts.','Mets les dattes, les bananes en morceaux, le lait et la cannelle dans le mixeur.','Mixe 1 minute, jusqu’à ce que ce soit bien lisse.','Sers tout de suite.'],
- k:'Vérifie deux fois que tous les noyaux sont retirés. Pas de sucre à ajouter : les dattes suffisent.',h:'Mettre les fruits dans le mixeur et appuyer sur le bouton avec toi.'},
-{id:'boules-dattes',n:'Boules dattes et noix de coco',c:'gouter',i:'biscuit',t:15,d:'Très facile',p:'',v:['datte'],
- g:[[200,'g','de dattes dénoyautées'],[60,'g','de flocons d’avoine'],[1,'c. à soupe','de cacao (facultatif)'],[40,'g','de noix de coco râpée']],
- s:['Mixe les dattes et les flocons d’avoine jusqu’à obtenir une pâte qui colle (ajoute 1 c. à soupe d’eau si besoin).','Ajoute le cacao, mixe encore.','Forme des petites boules avec les mains mouillées.','Roule-les dans la noix de coco. Se garde 5 jours au frigo.'],
- k:'Pour 2 ans, aplatis les boules en petites galettes : plus faciles à croquer. Pas de noix ni d’amandes entières.',h:'Rouler les boules dans la coco.'},
-{id:'banana-bread',n:'Cake à la banane',c:'gouter',i:'gateau',t:55,d:'Facile',p:'',v:['banane'],
- g:[[3,'','bananes très mûres'],[2,'','œufs'],[60,'g','de sucre'],[60,'g','de beurre fondu'],[200,'g','de farine'],[1,'sachet','de levure chimique']],
- s:['Préchauffe le four à 180 °C. Beurre un moule à cake.','Écrase les bananes à la fourchette dans un saladier.','Ajoute les œufs, le sucre et le beurre fondu, mélange.','Ajoute la farine et la levure, mélange juste ce qu’il faut.','Verse dans le moule et enfourne 40 à 45 min.'],
- k:'Peu sucré grâce aux bananes. Se garde 3 jours dans un torchon.',h:'Écraser les bananes.'},
-{id:'muffins',n:'Muffins pomme cannelle',c:'gouter',i:'gateau',t:35,d:'Facile',p:'',v:['pomme'],
- g:[[2,'','pommes'],[200,'g','de farine'],[70,'g','de sucre'],[2,'','œufs'],[10,'cl','de lait'],[70,'g','de beurre fondu'],[1,'sachet','de levure chimique'],[1,'c. à café','de cannelle']],
- s:['Préchauffe le four à 180 °C. Mets des caissettes dans un moule à muffins (12).','Épluche les pommes et coupe-les en tout petits dés.','Mélange farine, sucre, levure et cannelle dans un saladier.','Dans un bol, bats les œufs, le lait et le beurre fondu. Verse sur la farine, mélange rapidement, puis ajoute les pommes.','Remplis les caissettes aux 2/3 et enfourne 20 min.'],
- k:'Format idéal pour les petites mains. Se congèle très bien.',h:'Remplir les caissettes avec une cuillère.'},
-{id:'tarte-pommes',n:'Tarte aux pommes, pâte maison',c:'gouter',i:'gateau',t:90,d:'Facile',p:'',v:['pomme'],
- g:[[250,'g','de farine'],[125,'g','de beurre bien froid'],[1,'c. à soupe','de sucre (pour la pâte)'],[5,'c. à soupe','d’eau très froide'],[null,'','une pincée de sel'],[5,'','pommes'],[2,'c. à soupe','de sucre (pour les pommes)'],[20,'g','de beurre (pour les pommes)'],[1,'c. à café','de cannelle (facultatif)'],[2,'c. à soupe','de confiture d’abricot (facultatif, pour la brillance)']],
- s:['La pâte : mets la farine, le sucre et le sel dans un saladier. Ajoute le beurre froid coupé en petits cubes.','Frotte le beurre et la farine entre le bout de tes doigts, comme pour faire du sable, jusqu’à ce qu’il n’y ait plus de morceaux de beurre (3 à 4 min). Va vite : le beurre ne doit pas fondre.','Ajoute l’eau froide cuillère par cuillère en mélangeant avec une fourchette, puis rassemble à la main en boule. Si ça s’effrite, ajoute 1 cuillère d’eau. Ne pétris pas trop : juste le temps de former la boule.','Aplatis la boule en galette, emballe-la dans du film ou un sac, et mets-la 30 min au frigo. C’est ce qui la rend facile à étaler.','Préchauffe le four à 180 °C. Étale la pâte entre deux feuilles de papier cuisson avec un rouleau (ou une bouteille propre), en un disque un peu plus grand que le moule.','Retire la feuille du dessus, retourne la pâte dans le moule et enlève l’autre feuille. Appuie doucement dans les bords. Si elle se déchire, recolle avec les doigts : ça ne se verra pas. Pique le fond à la fourchette.','Épluche les pommes, coupe-les en quatre, retire le cœur, puis coupe chaque quart en tranches fines. Range-les en cercles sur la pâte, comme des tuiles.','Saupoudre de sucre et de cannelle, pose des petits morceaux de beurre dessus. Enfourne 50 à 55 min, jusqu’à ce que la pâte et le bord des pommes soient bien dorés. Si elle sort du frigo, compte 5 min de plus.','Tiède, étale la confiture au pinceau ou au dos d’une cuillère.'],
- k:'Laisse bien tiédir : les pommes restent très chaudes à l’intérieur. Coupe la part de la petite en petits morceaux.',h:'Sabler la farine et le beurre avec les doigts (ils adorent), ranger les pommes en rond et saupoudrer le sucre.'},
-{id:'compote',n:'Compote pomme poire',c:'gouter',i:'fruit',t:25,d:'Très facile',p:'',v:['pomme','poire'],
- g:[[4,'','pommes'],[2,'','poires'],[5,'cl','d’eau'],[null,'','cannelle (facultatif)']],
- s:['Épluche les fruits, retire le cœur et coupe-les en morceaux.','Mets-les dans une casserole avec l’eau.','Couvre et fais cuire 15 à 20 min à feu doux, en remuant de temps en temps.','Écrase à la fourchette (avec morceaux) ou mixe (lisse).','Laisse refroidir. Se garde 3 jours au frigo.'],
- k:'Pas besoin de sucre : les fruits suffisent.',h:'Remuer, une fois le feu baissé, avec un adulte à côté.'},
-{id:'brochettes',n:'Brochettes de fruits et yaourt à tremper',c:'gouter',i:'fruit',t:10,d:'Très facile',p:'',v:['clementine','banane','pomme'],
- g:[[2,'','bananes'],[3,'','clémentines'],[1,'','pomme'],[2,'','yaourts à la grecque'],[1,'c. à soupe','de miel']],
- s:['Épluche les clémentines en quartiers, coupe la banane et la pomme en morceaux de la taille d’une bouchée.','Pique-les sur des pics en bois (ou des pailles pour les petits).','Mélange le yaourt et le miel dans un bol.','Trempe et croque !'],
- k:'Pour la petite, pas de pic pointu : sers les morceaux dans un bol. Coupe les quartiers de clémentine en deux.',h:'Enfiler les fruits sur des pailles : idéal à 4 ans.'},
-{id:'crepes',n:'Crêpes',c:'gouter',i:'gateau',t:30,d:'Facile',p:'',v:[],
- g:[[250,'g','de farine'],[4,'','œufs'],[50,'cl','de lait'],[1,'c. à soupe','de sucre'],[30,'g','de beurre fondu'],[null,'','miel, confiture, pâte à tartiner']],
- s:['Mets la farine et le sucre dans un saladier, fais un creux au milieu.','Casse les œufs dans le creux et mélange au fouet en ajoutant le lait petit à petit (ça évite les grumeaux).','Ajoute le beurre fondu. Si possible, laisse reposer 30 min.','Fais chauffer une poêle légèrement beurrée, feu moyen-vif. Verse une petite louche et tourne la poêle pour étaler.','Retourne quand les bords se décollent (1 min), puis 30 secondes de l’autre côté.'],
- k:'Roule la crêpe et coupe-la en tronçons pour la petite.',h:'Fouetter la pâte et garnir leur crêpe.'},
-{id:'pancakes',n:'Pancakes moelleux',c:'gouter',i:'gateau',t:25,d:'Facile',p:'',v:[],
- g:[[200,'g','de farine'],[2,'','œufs'],[25,'cl','de lait'],[30,'g','de sucre'],[30,'g','de beurre fondu'],[1,'sachet','de levure chimique']],
- s:['Mélange farine, sucre et levure dans un saladier.','Ajoute les œufs, puis le lait petit à petit en fouettant, puis le beurre fondu. La pâte est épaisse : c’est normal.','Fais chauffer une poêle légèrement beurrée, feu moyen.','Verse une petite louche. Retourne quand des bulles apparaissent sur le dessus (2 min).','Encore 1 min de l’autre côté. Sers avec des fruits ou un peu de miel.'],
- k:'Fais-en de toutes petites pour les enfants, ils les mangent avec les doigts.',h:'Mettre les fruits dessus.'},
-{id:'cookies-avoine',n:'Biscuits banane et flocons d’avoine',c:'gouter',i:'biscuit',t:25,d:'Très facile',p:'',v:['banane'],
- g:[[2,'','bananes mûres'],[150,'g','de flocons d’avoine'],[50,'g','de pépites de chocolat']],
- s:['Préchauffe le four à 180 °C. Mets du papier cuisson sur la plaque.','Écrase les bananes à la fourchette.','Ajoute les flocons et les pépites, mélange.','Fais des petits tas sur la plaque et aplatis-les avec le dos d’une cuillère.','Enfourne 15 min. Laisse refroidir sur la plaque : ils durcissent un peu.'],
- k:'Sans sucre ajouté, à part le chocolat.',h:'Tout : écraser, mélanger, former les petits tas.'},
-{id:'riz-lait',n:'Riz au lait à la fleur d’oranger',c:'gouter',i:'soupe',t:45,d:'Facile',p:'',v:[],
- g:[[100,'g','de riz rond'],[1,'litre','de lait'],[60,'g','de sucre'],[1,'c. à soupe','d’eau de fleur d’oranger'],[null,'','cannelle']],
- s:['Mets le lait et le sucre dans une casserole, fais chauffer jusqu’à ce que ça frémisse.','Verse le riz, baisse à feu doux.','Laisse cuire 35 à 40 min en remuant souvent pour que ça n’attache pas au fond.','Hors du feu, ajoute la fleur d’oranger. Verse dans des petits bols, cannelle dessus.','Se mange tiède ou froid.'],
- k:'Doux et facile à avaler pour la petite.',h:'Saupoudrer la cannelle.'}
-];
-
-
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const byId=id=>R.find(x=>x.id===id);
-let st={tab:'repas',q:'',fast:false,veg:'',open:null,por:4,done:[],...(window.claude?.hot?.data||{})};
-let favs=load('atf-favs',[]).filter(byId);
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const jour=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})};
-/* recettes déjà faites : {id:{n:nombre de fois, d:'AAAA-MM-JJ' dernière fois}} ; la tarte aux pommes du 21 décembre est déjà notée */
-let done=load('atf-done',null);if(!done||typeof done!=='object'){done={'tarte-pommes':{n:1,d:'2026-12-21'}};save('atf-done',done)}
-for(const k of Object.keys(done))if(!byId(k))delete done[k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fr=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const GOAL=23;
 
-const saison=r=>r.v.length&&r.v.every(ok);
-const vedette=r=>r.v.filter(k=>!BASE.includes(k)&&ok(k)).map(k=>SAI[k][0]);
-const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${on?'#b9603a':'none'}" stroke="#b9603a" stroke-width="2"/></svg>`;
-
-const fmt=(q,u,por)=>{
-  if(q==null)return'';
-  let v=q*por/4;
-  if(u==='g'||(u==='cl'&&v>=10)){v=v>=50?Math.round(v/10)*10:Math.round(v)}
-  else if(u==='kg'||u==='litre'){v=Math.round(v*10)/10}
-  else{v=Math.round(v*2)/2;if(v<0.5)v=0.5}
-  const s=Number.isInteger(v)?String(v):String(v).replace('.',',');
-  return s.replace(/^0,5$/,'½').replace(/,5$/,' ½');
-};
-const line=(g,por)=>{const[q,u,n]=g;const v=fmt(q,u,por);return v?`${v}${u?' '+u:''} ${n}`:n.charAt(0).toUpperCase()+n.slice(1)};
-
-function badge(r){
-  if(r.p==='poisson')return'<span class="badge fish">Sans arêtes</span>';
-  const v=vedette(r);
-  return v.length?`<span class="badge">De saison : ${esc(v[0].toLowerCase())}</span>`:'';
+/* ---------- JEÛNE ---------- */
+const PH=[
+[0,4,'Digestion','Le sucre et l’insuline montent dans le sang, puis redescendent. Le corps range l’énergie du repas.'],
+[4,8,'Retour au calme','L’insuline est basse. Le foie libère son sucre stocké (le glycogène) pour nourrir le corps.'],
+[8,12,'Les graisses entrent en jeu','Les réserves de sucre du foie baissent : le corps puise de plus en plus dans les graisses.'],
+[12,16,'La bascule','Les graisses deviennent le carburant principal. Le foie fabrique des cétones, une énergie que le cerveau utilise très bien.'],
+[16,18,'Brûle-graisses','Les cétones augmentent. Les études sur le jeûne montrent souvent une meilleure sensibilité à l’insuline.'],
+[18,23,'Nettoyage et protection','L’hormone de croissance monte, ce qui aide à garder les muscles. Le recyclage des cellules (autophagie) est bien démontré chez l’animal ; chez l’humain, il reste mal mesuré.'],
+[23,99,'C’est l’heure de manger','Objectif atteint. Romps ton jeûne avec des dattes et de l’eau, comme le Prophète ﷺ. Au-delà, pas de bienfait prouvé en plus : mange.']
+];
+let F=load('mf-fast',{st:'mange',t:null});
+let H=load('mf-hist',[]);
+const tl=$('#tl');
+tl.innerHTML=PH.map((p,i)=>`<li data-p="${i}"><b>${p[1]>90?p[0]+' h +':p[0]+'–'+p[1]+' h'}</b><div><h4>${p[2]}</h4><p>${p[3]}</p></div></li>`).join('');
+const hm=ms=>{const m=Math.max(0,Math.floor(ms/60000));return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function drawFast(){
+  const fasting=F.st==='jeune'&&F.t;
+  const ms=fasting?Date.now()-F.t:0,h=ms/3600000;
+  $('#hh').textContent=hm(ms);
+  $('#hs').textContent=fasting?(h<GOAL?'repas dans '+hm(GOAL*3600000-ms):'objectif atteint'):'repas en cours';
+  $('#arc').style.strokeDashoffset=553*(1-Math.min(1,h/GOAL));
+  $('#arc').style.stroke=h>=GOAL?'var(--sun)':'var(--leaf)';
+  $('#main').textContent=fasting?'Je romps mon jeûne':'J’ai fini mon repas';
+  const i=fasting?PH.findIndex(p=>h>=p[0]&&h<p[1]):-1;
+  $('#phase').innerHTML=fasting?`<h3>${PH[i][2]}</h3><p>${PH[i][3]}</p>`:`<h3>Bon appétit !</h3><p>Commence par 3 dattes et un verre d’eau, puis suis l’ordre de l’onglet « Mon repas ». Quand tu as fini, appuie sur le bouton : le compteur démarre.</p>`;
+  tl.querySelectorAll('li').forEach((li,k)=>{li.className=k===i?'on':k<i?'past':''});
+  const last=H.slice(-7);
+  $('#hist').innerHTML=last.length?last.map(x=>{const d=new Date(x.e);return`<div><span>${d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})}</span><span class="bar"><i class="${x.h<GOAL-1?'lo':''}" style="width:${Math.min(100,x.h/24*100)}%"></i></span><span>${fr(x.h,1)} h</span></div>`}).join('')
+    :'<p class="note">Tes jeûnes terminés apparaîtront ici.</p>';
 }
-function card(r){
-  const on=favs.includes(r.id),off=r.v.length&&!saison(r);
-  return `<article class="card${off?' off':''}" data-id="${r.id}" role="button" tabindex="0" aria-label="${esc(r.n)}">
-    <div class="pic" style="background:${BG[r.i]}">${ICON[r.i]}${badge(r)}<button class="fav" data-fav="${r.id}" aria-label="${on?'Retirer des':'Ajouter aux'} favoris" aria-pressed="${on}">${heart(on)}</button></div>
-    <div class="t"><h3>${esc(r.n)}</h3><div class="meta"><span>${r.t} min</span><span>${r.d}</span>${off?'<span>Hors saison</span>':''}</div>${done[r.id]?`<div class="meta did"><span>✓ Faite le ${jour(done[r.id].d)}${done[r.id].n>1?' · '+done[r.id].n+' fois':''}</span></div>`:''}</div></article>`;
-}
-
-function pills(){
-  const used=[...new Set(R.filter(r=>(st.tab==='fav'||st.tab==='faites'||r.c===st.tab)).flatMap(r=>r.v))].filter(ok);
-  const order=Object.keys(SAI).filter(k=>used.includes(k));
-  $('#pills').innerHTML=`<span>Au marché en ${MOIS} :</span><button class="chip" data-veg="" aria-pressed="${!st.veg}">Tout</button>`+
-    order.map(k=>`<button class="chip${BASE.includes(k)?'':' s'}" data-veg="${k}" aria-pressed="${st.veg===k}">${SAI[k][0]}</button>`).join('');
-}
-
-function render(){
-  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===st.tab));
-  $('#nf').textContent=favs.length||'';
-  $('#nd').textContent=Object.keys(done).length||'';
-  if(!['repas','gouter','fav','faites'].includes(st.tab))st.tab='repas';
-  $('#tools').hidden=st.tab==='faites';
-  $('#q').value=st.q;$('#fast').setAttribute('aria-pressed',st.fast);
-  const v=$('#view');
-  pills();
-  const q=st.q.trim().toLowerCase();
-  let list=R.filter(r=>st.tab==='fav'?favs.includes(r.id):st.tab==='faites'?!!done[r.id]:r.c===st.tab)
-    .filter(r=>!st.fast||r.t<=30)
-    .filter(r=>!st.veg||r.v.includes(st.veg))
-    .filter(r=>!q||(r.n+' '+r.g.map(g=>g[2]).join(' ')).toLowerCase().includes(q))
-    .sort((a,b)=>st.tab==='faites'?done[b.id].d.localeCompare(done[a.id].d):(a.v.length&&!saison(a))-(b.v.length&&!saison(b)));
-  v.innerHTML=list.length?`<div class="grid">${list.map(card).join('')}</div>`
-    :`<p class="empty">${st.tab==='faites'&&!Object.keys(done).length?'Quand tu as cuisiné une recette, ouvre-la et touche « Je l’ai faite » en bas des étapes : elle arrivera ici.':st.tab==='fav'&&!favs.length?'Touche le cœur d’une recette pour la retrouver ici. Pratique pour les plats qui ont plu.':'Aucune recette ne correspond. Essaie un autre légume ou un autre mot.'}</p>`;
-}
-
-
-function fiche(){
-  const d=$('#dlg');const r=byId(st.open);
-  if(!r){if(d.open)d.close();return}
-  const on=favs.includes(r.id);
-  d.innerHTML=`<div class="fh">${ICON[r.i]}<div><h2 id="dt">${esc(r.n)}</h2><div class="meta"><span>${r.t} min</span><span>${r.d}</span></div></div><button class="x" id="close" aria-label="Fermer">×</button></div>
-  <div class="fb">
-    <div>
-      <h3>Ingrédients</h3>
-      <div class="por"><button id="pm" aria-label="Moins de portions">−</button><span>${st.por}</span><button id="pp" aria-label="Plus de portions">+</button> portions</div>
-      <ul class="ing">${r.g.map((g,i)=>`<li><label><input type="checkbox" id="g${i}"><span>${esc(line(g,st.por))}</span></label></li>`).join('')}</ul>
-      <div class="row"><button class="ghost" data-fav="${r.id}" aria-pressed="${on}">${on?'Dans mes favoris':'Mettre en favori'}</button></div>
-    </div>
-    <div>
-      <h3>Étapes</h3>
-      <ol class="st">${r.s.map((s,i)=>`<li class="${st.done.includes(i)?'ok':''}" data-step="${i}" tabindex="0"><p>${esc(s)}</p></li>`).join('')}</ol>
-      <p class="note">Touche une étape quand elle est faite.</p>
-      <div class="donebox">${done[r.id]?`<p><b>Déjà faite ${done[r.id].n>1?done[r.id].n+' fois':''}</b>, la dernière fois le ${jour(done[r.id].d)}.</p><div class="row"><button class="big" id="did">Je l’ai refaite aujourd’hui</button><button class="ghost" id="undid">Retirer des recettes faites</button></div>`:`<button class="big" id="did">Je l’ai faite</button>`}</div>
-      <div class="tip kid"><h4>Pour les petits</h4><p>${esc(r.k)}</p></div>
-      <div class="tip help"><h4>Ils peuvent aider</h4><p>${esc(r.h)}</p></div>
-    </div>
-  </div>`;
-  if(!d.open)d.showModal();
-}
-
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1800)}
-function openR(id){st.open=id;st.por=4;st.done=[];fiche()}
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save('atf-favs',favs);render();if(st.open)fiche()}
-
-document.addEventListener('click',e=>{
-  const t=e.target;
-  const f=t.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
-  const nb=t.closest('#nav button');if(nb){st.tab=nb.dataset.tab;st.veg='';render();return}
-  const vg=t.closest('[data-veg]');if(vg){st.veg=vg.dataset.veg;render();return}
-  const c=t.closest('[data-id]');if(c){openR(c.dataset.id);return}
-  const sp=t.closest('[data-step]');if(sp){const i=+sp.dataset.step;st.done=st.done.includes(i)?st.done.filter(x=>x!==i):[...st.done,i];sp.classList.toggle('ok');return}
-  if(t.id==='close'){$('#dlg').close();return}
-  if(t.id==='did'){const r=byId(st.open);const o=done[r.id];done[r.id]={n:(o?.n||0)+1,d:today()};save('atf-done',done);render();fiche();toast('Bravo ! Recette ajoutée à « Faites »');return}
-  if(t.id==='undid'){delete done[st.open];save('atf-done',done);render();fiche();return}
-  if(t.id==='pm'||t.id==='pp'){st.por=Math.min(12,Math.max(1,st.por+(t.id==='pp'?1:-1)));fiche();return}
-  if(t.id==='fast'){st.fast=!st.fast;render();return}
-  if(t.id==='rand'){const l=R.filter(r=>r.c===(st.tab==='gouter'?'gouter':'repas')&&(!r.v.length||saison(r)));if(!l.length)return;openR(l[Math.floor(Math.random()*l.length)].id);return}
+$('#main').addEventListener('click',()=>{
+  if(F.st==='jeune'&&F.t){const h=(Date.now()-F.t)/3600000;if(h>0.5){H=[...H,{e:Date.now(),h:Math.round(h*10)/10}].slice(-30);save('mf-hist',H)}F={st:'mange',t:null}}
+  else F={st:'jeune',t:Date.now()};
+  save('mf-fast',F);drawFast();
 });
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,[data-step],h3[data-id]')){e.preventDefault();e.target.click()}});
-$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
-$('#dlg').addEventListener('close',()=>{st.open=null});
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+$('#fix').addEventListener('click',()=>{
+  const v=$('#tfix').value;if(!v)return;const[hh,mm]=v.split(':').map(Number);
+  const d=new Date();d.setHours(hh,mm,0,0);if(d>new Date())d.setDate(d.getDate()-1);
+  F={st:'jeune',t:d.getTime()};save('mf-fast',F);$('#tfix').value='';drawFast();
+});
+const tick=setInterval(drawFast,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){drawFast();drawWater()}});
 
-addEventListener('claude:export',e=>e.detail.setRows('#view',R.map(r=>({Recette:r.n,Type:r.c==='repas'?'Repas':'Goûter',Temps:r.t+' min',Ingrédients:r.g.map(g=>line(g,4)).join(' ; '),Étapes:r.s.join(' '),'Pour les petits':r.k}))));
-window.claude?.hot?.snapshot?.(()=>st);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- EAU ---------- */
+let W=load('mf-eau',{d:today(),n:0});
+const wGoal=()=>P.act>=1.55?12:10;
+function drawWater(){
+  if(W.d!==today())W={d:today(),n:0};
+  const g=wGoal();
+  $('#wv').textContent=fr(W.n*0.25,2).replace(/,?0+$/,'')+' L';
+  $('#wg').textContent=W.n>=g?'Objectif atteint, bravo !':'sur '+fr(g*0.25,1)+' L · encore '+(g-W.n)+' verre'+(g-W.n>1?'s':'');
+  $('#gl').innerHTML=Array.from({length:Math.max(g,W.n)},(_,i)=>`<span class="${i<W.n?'f':''}"></span>`).join('');
+}
+$('#wp').addEventListener('click',()=>{if(W.d!==today())W={d:today(),n:0};W.n++;save('mf-eau',W);drawWater()});
+$('#wm').addEventListener('click',()=>{if(W.d!==today())W={d:today(),n:0};W.n=Math.max(0,W.n-1);save('mf-eau',W);drawWater()});
 
-render();fiche();
+/* ---------- PROFIL & BESOINS ---------- */
+let P={age:33,tai:180,poi:94,act:1.375,obj:'perdre',...load('mf-prof',{})};
+const need=()=>{
+  const bmr=10*P.poi+6.25*P.tai-5*P.age+5,tdee=bmr*P.act;
+  const kcal=P.obj==='perdre'?Math.max(Math.round(bmr*1.05),tdee-500):tdee;
+  return{kcal:Math.round(kcal/50)*50,tdee:Math.round(tdee/50)*50,prot:Math.round(P.poi*1.4/5)*5,eau:wGoal()*0.25,imc:P.poi/((P.tai/100)**2)};
+};
+/* nutriments : [clé, nom, besoin, unité, rôle, [aliments et quantités]] */
+const MIC=[
+['fib','Fibres',30,'g','Transit, satiété (essentiel en OMAD pour tenir 23 h), cholestérol et sucre dans le sang.',['Lentilles ou pois chiches cuits, 200 g : 15 g','Pain complet ou pain d’orge, 100 g : 7 g','Légumes cuits, 300 g : 8 g','3 dattes medjool : 5 g','1 c. à soupe de graines de lin : 3 g']],
+['ca','Calcium',1000,'mg','Os et dents, muscles, cœur.',['Lait, 25 cl : 300 mg','Fromage à pâte dure, 30 g : 220 mg','Yaourt nature : 150 mg','Sardines en boîte avec arêtes, 100 g : 380 mg','4 figues sèches : 130 mg','Amandes, 30 g : 80 mg']],
+['mg','Magnésium',420,'mg','Énergie, muscles, nerfs, sommeil, moins de crampes.',['Amandes, 30 g : 80 mg','Épinards cuits, 100 g : 85 mg','Pain complet ou d’orge, 100 g : 75 mg','Lentilles cuites, 200 g : 70 mg','Chocolat noir 70 %, 20 g : 45 mg','3 dattes medjool : 40 mg']],
+['k','Potassium',3500,'mg','Tension artérielle, cœur, muscles.',['Pommes de terre cuites, 200 g : 650 mg','Lentilles cuites, 200 g : 740 mg','3 dattes medjool : 500 mg','1 banane : 420 mg','½ avocat : 480 mg']],
+['fe','Fer',11,'mg','Transport de l’oxygène, énergie, concentration.',['Lentilles cuites, 200 g : 6,5 mg','Pois chiches cuits, 200 g : 6 mg','Bœuf cuit, 150 g : 4 mg','Épinards cuits, 100 g : 3,5 mg','Astuce : du citron, de l’orange ou du poivron au repas aident à l’absorber. Le thé gêne : bois-le 1 h après.']],
+['zn','Zinc',11,'mg','Immunité, cicatrisation, testostérone, peau.',['Bœuf cuit, 150 g : 8 mg','Graines de courge, 30 g : 2 mg','Pois chiches cuits, 200 g : 2,5 mg','2 œufs : 1,3 mg','Fromage, 30 g : 1,2 mg']],
+['b12','Vitamine B12',4,'µg','Nerfs, globules rouges, énergie.',['Bœuf cuit, 150 g : 3,5 µg','Sardines, 100 g : 8 µg','Lait, 25 cl : 1 µg','2 œufs : 1 µg']],
+['d','Vitamine D',15,'µg','Os, muscles, immunité. Souvent trop basse, même au soleil.',['Soleil : 15 à 20 min sur les bras et le visage, vers midi','Sardines, 100 g : 5 µg','2 œufs : 2 µg','À vérifier par une prise de sang : un complément est parfois utile']],
+['c','Vitamine C',110,'mg','Immunité, aide à absorber le fer, peau.',['½ poivron rouge cru : 75 mg','1 orange : 70 mg','2 clémentines : 50 mg','Jus d’un demi-citron : 20 mg']],
+['o3','Oméga-3',250,'mg','Cœur, cerveau, inflammation.',['Sardines en boîte, 2 fois par semaine : environ 1 g par boîte (arêtes molles, elles se mangent)','Noix, 30 g : 2,5 g de la forme végétale','Graines de lin moulues, 1 c. à soupe : 1,6 g de la forme végétale','Huile de colza pour la salade']],
+['sel','Sel',5,'g max','À limiter : un excès fait monter la tension.',['Le pain, les olives, le fromage, les cubes de bouillon et les conserves en contiennent beaucoup','Goûte avant de saler, remplace par cumin, citron, herbes']]
+];
+
+/* ---------- REPAS IDÉAL ---------- */
+/* [étape, aliment, quantité, pourquoi, kcal, prot, fib, ca, mg, k, fe] — valeurs approximatives */
+const MEAL=[
+['Pour rompre le jeûne','3 dattes et un grand verre d’eau','3 + 25 cl','Sucre naturel qui remonte doucement l’énergie, potassium. Sunna.',200,1.3,4.8,46,39,500,0.6],
+['Pour ouvrir l’appétit','Salade crue : tomate, concombre, carotte, poivron','200 g','Vitamine C, fibres, beaucoup de volume pour peu de calories.',45,2,3.5,40,30,520,0.9],
+['','Huile d’olive, vinaigre, 1 c. à café de nigelle sur la salade','1 c. à soupe','Bonnes graisses, aide à absorber les vitamines. Trois aliments de la Sunna.',130,0.5,0,30,10,10,0.3],
+['Le plat','Poulet, dinde ou bœuf maigre (poids cuit)','200 g','La grosse part de tes protéines : garder tes muscles pendant que tu perds du poids.',330,62,0,30,58,500,2],
+['','2 œufs','2','Protéines complètes, vitamine B12, choline.',145,12.6,0,56,12,140,1.8],
+['','Lentilles ou pois chiches cuits','200 g','Fibres, fer, magnésium : ils te calent jusqu’au lendemain.',230,18,15.6,38,72,740,6.6],
+['','Légumes cuits : courgette, carotte, épinards, courge','300 g','Magnésium, potassium, calcium, fibres.',80,5,8,180,115,960,4.4],
+['','Pain d’orge ou pain complet','100 g','Énergie lente, fibres, magnésium. Le pain d’orge était le pain du Prophète ﷺ.',250,9,7,50,75,250,2.5],
+['','Fromage à pâte dure','30 g','Calcium, protéines.',105,7.5,0,220,9,35,0.1],
+['','Huile d’olive pour la cuisson','1 c. à soupe','',120,0,0,0,0,0,0],
+['Le dessert','Talbina : orge, lait, miel','1 bol','Calcium, protéines, apaisante. Recette dans l’onglet Sunna.',210,10,2,300,47,380,0.6],
+['','Yaourt nature','1','Calcium, bon pour la digestion.',75,4.4,0,150,15,195,0],
+['','1 fruit de saison (orange, clémentine, grenade…)','1','Vitamine C, fibres.',70,1.4,3.6,60,15,270,0.1],
+['','Amandes ou noix','30 g','Magnésium, bonnes graisses, oméga-3 (noix).',175,6.4,3.8,80,81,220,1.1]
+];
+const SWAP=[
+['Poulet','Kefta ou bœuf haché 5 %, 200 g cuit · dinde · 1 boîte de thon + 2 œufs'],
+['Lentilles','Pois chiches, haricots blancs, fèves, 200 g cuits · bissara (soupe de fèves)'],
+['Pain','Riz complet ou boulgour, 150 g cuits · 2 pommes de terre avec la peau'],
+['Légumes','Ceux du marché : courge (aimée du Prophète ﷺ), chou-fleur, épinards, haricots verts'],
+['Talbina','Lben ou raïb, 25 cl · lait chaud à la cannelle et au miel'],
+['Poisson ?','Sardines en boîte 2 fois par semaine : les arêtes sont molles et se mangent, c’est du calcium']
+];
+function drawMeal(){
+  let cur='';
+  $('#meal').innerHTML=MEAL.map(m=>{const head=m[0]&&m[0]!==cur?(cur=m[0],`</ul><p class="step">${m[0]}</p><ul class="meal">`):'';
+    return head+`<li><span>${esc(m[1])}</span><span class="q">${esc(m[2])}</span>${m[3]?`<span class="w">${esc(m[3])}</span>`:''}</li>`}).join('').replace(/^<\/ul>/,'')+'</ul>';
+  const s=i=>MEAL.reduce((a,m)=>a+m[i],0),n=need();
+  const rows=[['Calories',s(4),n.kcal,'kcal'],['Protéines',s(5),n.prot,'g'],['Fibres',s(6),30,'g'],['Calcium',s(7),1000,'mg'],['Magnésium',s(8),420,'mg'],['Potassium',s(9),3500,'mg'],['Fer',s(10),11,'mg']];
+  $('#nut').innerHTML=rows.map(([l,v,t,u])=>{const p=v/t*100;return`<div><span>${l}</span><span class="bar"><i class="${p<90?'lo':''}" style="width:${Math.min(100,p)}%"></i></span><span>${fr(Math.round(v))} / ${fr(t)} ${u}</span></div>`}).join('');
+  $('#swap').innerHTML=SWAP.map(([a,b])=>`<li><span><b>${a}</b> : ${b}</span></li>`).join('');
+}
+
+function drawNeeds(){
+  for(const k of['age','tai','poi'])$('#'+k).value=P[k];
+  $('#act').value=String(P.act);$('#obj').value=P.obj;
+  const n=need();
+  $('#kpi').innerHTML=[[fr(n.kcal),'kcal par jour'],[n.prot+' g','de protéines'],[fr(n.eau,1)+' L','d’eau à boire']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const lo=Math.round(18.5*(P.tai/100)**2),hi=Math.round(25*(P.tai/100)**2);
+  $('#imc').textContent=`IMC ${fr(n.imc,1)}. Zone conseillée pour ta taille : ${lo} à ${hi} kg. `+(P.obj==='perdre'?`Avec environ 500 kcal de moins que tes dépenses (${fr(n.tdee)} kcal), tu perds environ 0,5 kg par semaine, sans perdre de muscle grâce aux protéines.`:`Tes dépenses sont d’environ ${fr(n.tdee)} kcal par jour.`)+' Ajoute 0,5 à 1 L d’eau s’il fait chaud ou si tu fais du sport.';
+  const mt={fib:'30 g et plus',sel:'moins de 5 g'};
+  $('#mic').innerHTML=MIC.map(m=>`<details><summary><h3>${m[1]}</h3><span class="t">${mt[m[0]]||fr(m[2])+' '+m[3]}</span></summary><p>${m[4]}</p><ul>${m[5].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+}
+['age','tai','poi'].forEach(k=>$('#'+k).addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>0){P[k]=v;save('mf-prof',P);drawNeeds();drawMeal()}}));
+$('#act').addEventListener('change',e=>{P.act=parseFloat(e.target.value);save('mf-prof',P);drawNeeds();drawMeal();drawWater()});
+$('#obj').addEventListener('change',e=>{P.obj=e.target.value;save('mf-prof',P);drawNeeds();drawMeal()});
+
+/* ---------- SUNNA ---------- */
+const SUN=[
+['Dattes','« Celui qui rompt le jeûne, qu’il le fasse avec des dattes ; s’il n’en trouve pas, avec de l’eau. » (Abou Dawoud, Tirmidhi). « Celui qui mange chaque matin sept dattes ajwa… » (Boukhari, Mouslim)','3 à 7 par jour, pour rompre ton jeûne. Riches en potassium, magnésium, fibres.','Sucrées : 3 suffisent si tu veux perdre du poids.'],
+['Nigelle (habba sawda)','« Dans la graine noire, il y a une guérison pour toute maladie, sauf la mort. » (Boukhari, Mouslim)','1 c. à café de graines par jour, sur la salade, le pain, le yaourt ou avec du miel. Tu peux les écraser pour libérer le goût.','Prudence si tu prends un traitement pour le sang, le diabète ou la tension : demande à ton médecin.'],
+['Talbina','Aïcha (qu’Allah l’agrée) la recommandait : « Elle repose le cœur du malade et enlève une partie de la tristesse. » (Boukhari, Mouslim)','Recette : 2 c. à soupe de farine d’orge complète, 25 cl de lait (ou d’eau), à feu doux 10 min en remuant. Ajoute 1 c. à café de miel, et si tu veux des dattes hachées ou de la cannelle.','Riche en fibres qui font baisser le cholestérol. Parfaite en dessert de ton repas.'],
+['Miel','« … une boisson aux couleurs variées, dans laquelle il y a une guérison pour les gens. » (Coran, sourate 16, verset 69)','1 c. à café par jour, dans la talbina, le yaourt ou l’eau tiède.','C’est du sucre : pas plus d’1 à 2 c. à café si tu veux perdre du poids.'],
+['Huile d’olive','« Mangez de l’huile et enduisez-vous-en, car elle provient d’un arbre béni. » (Tirmidhi, Ibn Maja)','2 à 3 c. à soupe par jour, crue sur la salade et pour la cuisson.','Bonnes graisses, mais caloriques : mesure à la cuillère.'],
+['Vinaigre','« Quel excellent condiment que le vinaigre ! » (Mouslim)','Sur la salade, en début de repas. Il aide à limiter la montée du sucre après le repas.',''],
+['Lait et lben','Le Prophète ﷺ a choisi le lait lors du voyage nocturne (Boukhari). « …un lait pur, délicieux pour les buveurs. » (Coran, 16:66)','25 cl de lait ou de lben par jour : calcium et protéines.',''],
+['Orge','Le pain d’orge était le pain de la famille du Prophète ﷺ (Boukhari).','Le khobz d’orge marocain remplace le pain blanc : plus de fibres et de magnésium.',''],
+['Courge (citrouille)','Anas a vu le Prophète ﷺ chercher les morceaux de courge dans le plat, et il l’a aimée depuis (Boukhari, Mouslim).','Dans un tajine, une soupe ou rôtie au four. De saison en hiver au Maroc.',''],
+['Concombre avec dattes','Le Prophète ﷺ mangeait les dattes fraîches avec le concombre (Boukhari, Mouslim).','Quelques rondelles de concombre avec tes dattes : le frais équilibre le sucré.',''],
+['Figues, grenade, raisin','Cités dans le Coran (sourate 95:1, sourate 55:68).','La grenade en hiver, les figues en été (ou sèches toute l’année, riches en calcium).','']
+];
+const ADAB=['Dire « Bismillah » avant de manger, et « Alhamdoulillah » à la fin.','Manger de la main droite, assis, et ce qui est devant soi.','La modération : « Le fils d’Adam ne remplit pas de récipient pire que son ventre… un tiers pour la nourriture, un tiers pour la boisson, un tiers pour la respiration. » (Tirmidhi, Ibn Maja). En OMAD : arrête-toi avant d’être plein.','Boire assis, en trois gorgées (Mouslim).','Ne jamais critiquer un plat : si on n’aime pas, on n’en mange pas (Boukhari).','Le jeûne du lundi et du jeudi était une habitude du Prophète ﷺ (Tirmidhi) : ton OMAD peut le rejoindre.'];
+$('#sun').innerHTML=SUN.map(s=>`<div class="card sun"><h3>${s[0]}</h3><p class="src">${s[1]}</p><p class="how">${s[2]}</p>${s[3]?`<p class="warn">${s[3]}</p>`:''}</div>`).join('');
+$('#adab').innerHTML=ADAB.map(a=>`<li>${a}</li>`).join('');
+
+/* ---------- ONGLETS ---------- */
+const TABS=['jeune','repas','besoins','sunna'];
+function show(t){if(!TABS.includes(t))t='jeune';
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  TABS.forEach(x=>$('#'+x).hidden=x!==t);save('mf-tab',t);scrollTo(0,0)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)});
+
+drawNeeds();drawMeal();drawWater();drawFast();show(load('mf-tab','jeune'));
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
